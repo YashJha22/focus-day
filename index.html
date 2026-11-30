@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Focus Day — Personal Secretary</title>
+<style>
+:root {
+  --site-primary: #245b4d;
+  --site-on-primary: #ffffff;
+  --site-secondary: #e7eee9;
+  --site-on-secondary: #20352d;
+  --site-background: #f5f6f2;
+  --site-on-background: #1b2520;
+  --site-font-body: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --site-font-heading: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --site-heading-scale: 1;
+  --site-spacing-scale: 1;
+  --site-radius-scale: 1;
+  --surface: light-dark(#ffffff, #1b211e);
+  --muted: light-dark(#69766f, #a5b0aa);
+  --line: light-dark(#dce3dd, #39433d);
+  --soft: light-dark(#f0f4f0, #252e29);
+  --danger: #a84335;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: var(--site-font-body); background: var(--site-background); color: var(--site-on-background); }
+#app { min-height: 100vh; width: 100%; background-color: var(--site-background); color: var(--site-on-background); border-radius: 0; }
+button, input, select, textarea { font: inherit; }
+button { cursor: pointer; }
+button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible { outline: 3px solid #76a99a; outline-offset: 2px; }
+.shell { max-width: 1180px; margin: 0 auto; padding: calc(28px * var(--site-spacing-scale)) 22px 48px; }
+header { display:flex; align-items:center; justify-content:space-between; gap:16px; padding-bottom:24px; border-bottom:1px solid var(--line); }
+.brand { display:flex; gap:12px; align-items:center; }
+.mark { width:42px; height:42px; border-radius:calc(13px * var(--site-radius-scale)); display:grid; place-items:center; background:var(--site-primary); color:var(--site-on-primary); font-weight:800; font-size:20px; }
+h1,h2,h3,p { margin-top:0; }
+h1 { font-family:var(--site-font-heading); font-size:calc(25px * var(--site-heading-scale)); margin:0; letter-spacing:-.04em; }
+.kicker { color:var(--muted); font-size:12px; text-transform:uppercase; letter-spacing:.12em; margin-bottom:5px; }
+.date { color:var(--muted); font-size:13px; text-align:right; }
+.intro { display:flex; justify-content:space-between; align-items:end; gap:20px; padding:28px 0 22px; }
+.intro h2 { font-size:calc(30px * var(--site-heading-scale)); letter-spacing:-.045em; margin:0 0 8px; }
+.intro p { margin:0; color:var(--muted); max-width:580px; line-height:1.5; }
+.progress-wrap { min-width:190px; max-width:240px; width:28%; }
+.progress-meta { display:flex; justify-content:space-between; font-size:12px; color:var(--muted); margin-bottom:8px; }
+.progress { height:8px; border-radius:99px; background:var(--line); overflow:hidden; }
+.progress > span { display:block; height:100%; width:0%; background:var(--site-primary); transition:width .2s; }
+.layout { display:grid; grid-template-columns:minmax(0,1.45fr) minmax(280px,.85fr); gap:18px; align-items:start; }
+.panel { background:var(--surface); border:1px solid var(--line); border-radius:calc(18px * var(--site-radius-scale)); padding:22px; min-width:0; }
+.panel-head { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:17px; }
+.panel h3 { font-size:17px; margin:0; letter-spacing:-.02em; }
+.small { font-size:12px; color:var(--muted); }
+.task-list { display:flex; flex-direction:column; gap:10px; }
+.task { border:1px solid var(--line); border-radius:12px; padding:14px; display:grid; grid-template-columns:22px minmax(0,1fr) auto; gap:11px; align-items:start; background:var(--surface); }
+.task.active { border-color:var(--site-primary); box-shadow:inset 3px 0 var(--site-primary); }
+.task.done { opacity:.65; }
+.check { appearance:none; width:19px; height:19px; margin:2px 0 0; border:1.5px solid #9aa79e; border-radius:6px; cursor:pointer; position:relative; }
+.check:checked { background:var(--site-primary); border-color:var(--site-primary); }
+.check:checked:after { content:'✓'; color:white; font-size:13px; position:absolute; top:0; left:3px; }
+.task-title { font-size:14px; font-weight:650; overflow-wrap:anywhere; }
+.task.done .task-title { text-decoration:line-through; }
+.task-meta { color:var(--muted); font-size:12px; margin-top:5px; line-height:1.4; }
+.tag { display:inline-block; padding:4px 7px; border-radius:6px; font-size:10px; text-transform:uppercase; letter-spacing:.06em; background:var(--soft); color:var(--muted); margin-top:7px; }
+.task-actions { display:flex; gap:6px; align-items:center; }
+.icon-btn { border:1px solid var(--line); background:var(--surface); color:var(--site-on-background); border-radius:8px; padding:7px 9px; font-size:11px; }
+.icon-btn.primary { background:var(--site-primary); color:var(--site-on-primary); border-color:var(--site-primary); }
+.icon-btn:disabled { opacity:.4; cursor:not-allowed; }
+.add-row { display:grid; grid-template-columns:1fr 110px; gap:8px; margin-top:14px; }
+input, select, textarea { min-width:0; border:1px solid var(--line); border-radius:9px; padding:11px 12px; color:var(--site-on-background); background:var(--surface); width:100%; }
+.add-row button, .full-btn { border:0; border-radius:9px; padding:11px 13px; background:var(--site-primary); color:var(--site-on-primary); font-weight:650; }
+.task-extra { display:grid; grid-template-columns:1fr 110px; gap:8px; margin-top:8px; }
+.timer-panel { background:var(--site-primary); color:var(--site-on-primary); border-radius:calc(18px * var(--site-radius-scale)); padding:22px; margin-bottom:16px; }
+.timer-label { color:#d4e5dc; font-size:12px; text-transform:uppercase; letter-spacing:.1em; }
+.timer-task { font-weight:650; margin:9px 0 14px; font-size:15px; min-height:22px; overflow-wrap:anywhere; }
+.clock { font-size:clamp(42px,6vw,60px); font-weight:700; letter-spacing:-.06em; font-variant-numeric:tabular-nums; line-height:1.1; }
+.timer-sub { color:#d4e5dc; font-size:12px; margin-top:8px; }
+.timer-actions { display:flex; gap:8px; margin-top:18px; }
+.timer-actions button { border:1px solid rgba(255,255,255,.35); border-radius:9px; padding:10px 14px; background:transparent; color:white; font-weight:650; }
+.timer-actions button:first-child { background:white; color:#204e41; }
+.stats { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:16px; }
+.stat { background:var(--soft); border-radius:12px; padding:14px; }
+.stat strong { display:block; font-size:23px; letter-spacing:-.04em; }
+.stat span { font-size:11px; color:var(--muted); }
+.form-stack { display:flex; flex-direction:column; gap:8px; }
+.form-stack label { font-size:12px; color:var(--muted); }
+.form-stack textarea { resize:vertical; min-height:65px; }
+.form-stack button { border:1px solid var(--line); background:var(--soft); color:var(--site-on-background); border-radius:9px; padding:10px 12px; font-weight:600; }
+.distraction-list { display:flex; flex-direction:column; gap:7px; margin-top:12px; }
+.distraction-item { font-size:12px; border:1px solid var(--line); border-radius:8px; padding:9px 10px; display:flex; justify-content:space-between; gap:10px; }
+.distraction-item span { color:var(--muted); }
+.review { margin-top:18px; }
+.review-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+.review label { display:block; color:var(--muted); font-size:12px; margin-bottom:7px; }
+.review textarea { min-height:85px; resize:vertical; }
+.review .full-btn { margin-top:12px; }
+.finished { display:none; margin-top:15px; border:1px solid var(--line); background:var(--soft); border-radius:12px; padding:14px; }
+.finished.visible { display:block; }
+.dump-grid { display:grid; grid-template-columns:1.2fr .8fr; gap:10px; }
+.dump-grid textarea { min-height:115px; resize:vertical; }
+.schedule-list { display:flex; flex-direction:column; gap:8px; margin-top:12px; }
+.schedule-item { display:grid; grid-template-columns:95px minmax(0,1fr) auto; gap:10px; align-items:start; border:1px solid var(--line); border-radius:10px; padding:11px; }
+.schedule-time { color:var(--site-primary); font-size:12px; font-weight:750; }
+.schedule-title { font-size:13px; font-weight:700; }
+.schedule-detail { color:var(--muted); font-size:12px; margin-top:4px; line-height:1.4; }
+.notice { padding:12px; border-radius:10px; background:var(--soft); font-size:13px; line-height:1.5; margin-top:12px; }
+.break-banner { display:none; padding:13px; margin-bottom:14px; border-radius:12px; background:#f4e7c9; color:#5d4518; font-weight:700; line-height:1.45; }
+.break-banner.visible { display:block; }
+.availability-row { display:grid; grid-template-columns:1fr 1fr 1.2fr auto; gap:8px; margin-top:10px; }
+.secondary-btn { border:1px solid var(--line); border-radius:9px; padding:10px 12px; background:var(--soft); color:var(--site-on-background); font-weight:650; }
+.ai-row { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:8px; margin-top:10px; }
+.ai-status { font-size:12px; color:var(--muted); margin-top:8px; line-height:1.5; }
+.ai-settings { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px; }
+.finished h3 { margin-bottom:6px; }
+footer { color:var(--muted); font-size:11px; padding-top:22px; text-align:center; }
+@media(max-width:800px) { .layout { grid-template-columns:1fr; } .intro { align-items:start; flex-direction:column; } .progress-wrap { width:100%; max-width:none; } }
+@media(max-width:480px) { .shell { padding:18px 12px 32px; } .panel { padding:15px; } .task { grid-template-columns:22px minmax(0,1fr); } .task-actions { grid-column:2; } .add-row { grid-template-columns:1fr; } .task-extra { grid-template-columns:1fr; } .review-grid { grid-template-columns:1fr; } .date { display:none; } }
+@media(max-width:600px) { .dump-grid,.availability-row { grid-template-columns:1fr; } .schedule-item { grid-template-columns:75px minmax(0,1fr); } .schedule-item .icon-btn { grid-column:2; justify-self:start; } }
+@media(max-width:600px) { .ai-row,.ai-settings { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="shell">
+    <header>
+      <div class="brand"><div class="mark">F</div><div><div class="kicker">Personal work system</div><h1>Focus Day</h1></div></div>
+      <div class="date" id="todayLabel"></div>
+    </header>
+    <section class="intro">
+      <div><div class="kicker">Your personal secretary</div><h2>Empty your head. Follow the plan.</h2><p>Dump your tasks and ideas in plain language. Add fixed commitments like the gym, and let the planner arrange a realistic day. Then follow one task at a time.</p></div>
+      <div class="progress-wrap"><div class="progress-meta"><span>Daily completion</span><strong id="progressText">0 / 0</strong></div><div class="progress"><span id="progressBar"></span></div></div>
+    </section>
+    <section class="panel" style="margin-bottom:18px">
+      <div class="panel-head"><h3>1. Brain dump → daily plan</h3><span class="small">No need to organize it first</span></div>
+      <div class="dump-grid"><div><label class="small" for="brainDump">What do you need to do? Write it however it comes to mind.</label><textarea id="brainDump" placeholder="Solve 2 DSA questions, continue my FastAPI resume project, send client outreach, finish the website...&#10;One item per line works best."></textarea></div><div><label class="small" for="dayStart">When are you starting?</label><input id="dayStart" type="time" value="09:00"><label class="small" for="planBreak" style="display:block;margin-top:10px">Focus style</label><select id="planBreak"><option value="25">25 min Pomodoro · 5 min break</option><option value="50" selected>50 min focus · 10 min break</option><option value="40">40 min focus · 10 min break</option></select><p class="small" style="margin:10px 0 0">The planner estimates task lengths and builds a sequence. You can edit or move anything that looks unrealistic.</p></div></div>
+      <div style="margin-top:12px"><label class="small" for="fixedInput">Fixed commitment (e.g. gym, class, appointment)</label><div class="availability-row"><input id="fixedStart" type="time" value="14:00" aria-label="Commitment start"><input id="fixedEnd" type="time" value="16:00" aria-label="Commitment end"><input id="fixedInput" placeholder="Gym / travel / class" maxlength="100"><button class="secondary-btn" id="addFixed">+ Add</button></div><div id="fixedList" class="distraction-list"></div></div>
+      <div class="panel-head" style="margin:18px 0 8px"><h3>AI planner (local Ollama)</h3><span class="small">Runs on your Mac</span></div>
+      <p class="small">Connect to Ollama running on your Mac through the local Focus Day helper. Your brain dump stays on this Mac and is sent to your local model, not a hosted AI API.</p>
+      <div class="ai-settings"><div><label class="small" for="ollamaUrl">Ollama URL</label><input id="ollamaUrl" value="http://localhost:8000/ollama" placeholder="http://localhost:8000/ollama"></div><div><label class="small" for="ollamaModel">Installed model name</label><input id="ollamaModel" value="qwen2.5-coder:7b" placeholder="qwen2.5-coder:7b"></div></div>
+      <div class="ai-row"><button class="full-btn" id="aiPlan">Ask Ollama to arrange my day</button><button class="secondary-btn" id="buildPlan">Use basic planner</button><button class="secondary-btn" id="clearDump">Clear dump</button></div>
+      <div id="aiStatus" class="ai-status" role="status">Model selected: qwen2.5-coder:7b. Local helper mode avoids browser CORS issues. Start server.py, then use the AI planner.</div>
+      <div id="planNotice" class="notice" role="status">Your plan will appear here. Fixed commitments are protected time; tasks will be scheduled around them.</div>
+      <div id="scheduleList" class="schedule-list"></div>
+    </section>
+    <div id="breakBanner" class="break-banner" role="status">Focus block complete. Take your scheduled break, then return to the next task.</div>
+    <main class="layout">
+      <section>
+        <div class="panel">
+          <div class="panel-head"><h3>2. Execution queue</h3><span class="small" id="remainingText">No tasks yet</span></div>
+          <div id="taskList" class="task-list"></div>
+          <div class="add-row"><input id="taskInput" placeholder="Specific outcome, e.g. implement login endpoint" maxlength="140"><button id="addTask">+ Add task</button></div>
+          <div class="task-extra"><select id="taskCategory" aria-label="Task category"><option>Backend</option><option>DSA</option><option>Freelancing</option><option>Study</option><option>Admin</option></select><input id="taskMinutes" type="number" min="5" max="600" step="5" value="50" aria-label="Estimated minutes" title="Estimated minutes"></div>
+          <p class="small" style="margin:9px 0 0">Add the result you need, not a vague activity. Example: “Solve Two Sum and explain the hash map approach.”</p>
+        </div>
+        <div class="panel review">
+          <div class="panel-head"><h3>End-of-day review</h3><span class="small">Save before leaving</span></div>
+          <div class="review-grid"><div><label for="wins">What did I finish?</label><textarea id="wins" placeholder="Concrete outputs, not hours"></textarea></div><div><label for="blockers">What pulled me off track?</label><textarea id="blockers" placeholder="Trigger, time lost, and why"></textarea></div></div>
+          <button class="full-btn" id="finishDay">Finish day & save review</button>
+          <div id="finishedBox" class="finished"><h3>Day review saved</h3><p id="finishedSummary" style="margin:0;font-size:13px"></p></div>
+        </div>
+      </section>
+      <aside>
+        <div class="timer-panel">
+          <div class="timer-label">3. Focus + break timer</div>
+          <div class="timer-task" id="timerTask">Select a task to begin</div>
+          <div class="clock" id="clock">50:00</div>
+          <div class="timer-sub" id="timerSub">Timer counts down only while running.</div>
+          <div class="timer-actions"><button id="startPause">Start focus</button><button id="resetTimer">Reset</button></div>
+        </div>
+        <div class="stats"><div class="stat"><strong id="focusedStat">0m</strong><span>Focused time today</span></div><div class="stat"><strong id="sessionsStat">0</strong><span>Completed focus blocks</span></div></div>
+        <div class="panel">
+          <div class="panel-head"><h3>Distraction log</h3><span class="small">Capture it, don't follow it</span></div>
+          <div class="form-stack"><label for="distractionInput">What pulled you away?</label><input id="distractionInput" placeholder="e.g. opened Maps during DSA" maxlength="180"><button id="logDistraction">Log distraction & return</button></div>
+          <div id="distractionList" class="distraction-list"></div>
+        </div>
+      </aside>
+    </main>
+    <footer>Data stays in this browser on this device. It is not synced between browsers or devices.</footer>
+  </div>
+</div>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const today = new Date();
+  const dayKey = 'focus-day-v1-' + today.getFullYear() + '-' + String(today.getMonth()+1).padStart(2,'0') + '-' + String(today.getDate()).padStart(2,'0');
+  $('todayLabel').textContent = today.toLocaleDateString(undefined,{weekday:'long',month:'short',day:'numeric',year:'numeric'});
+  const defaults = {tasks:[], distractions:[], focusedSeconds:0, sessions:0, review:{wins:'',blockers:''}, finished:false, fixed:[], schedule:[]};
+  let data;
+  try { data = JSON.parse(localStorage.getItem(dayKey)) || defaults; } catch { data = defaults; }
+  data.tasks ||= []; data.distractions ||= []; data.review ||= {wins:'',blockers:''}; data.fixed ||= []; data.schedule ||= [];
+  let activeId = data.tasks.find(t => !t.done)?.id || null;
+  let remaining = 50*60, running = false, tickHandle = null, blockSeconds = 50*60, breakMode = false, breakRemaining = 0;
+  let lastTick = 0;
+  const save = () => { try { localStorage.setItem(dayKey, JSON.stringify(data)); } catch {} };
+  const fmt = sec => { sec=Math.max(0,Math.floor(sec)); return String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0'); };
+  const totalMinutes = () => Math.floor(data.focusedSeconds/60);
+  function updateStats() {
+    $('focusedStat').textContent = totalMinutes()+'m';
+    $('sessionsStat').textContent = data.sessions;
+    const done = data.tasks.filter(t=>t.done).length;
+    $('progressText').textContent = `${done} / ${data.tasks.length}`;
+    $('progressBar').style.width = (data.tasks.length ? done/data.tasks.length*100 : 0)+'%';
+    $('remainingText').textContent = data.tasks.length ? `${data.tasks.length-done} remaining` : 'No tasks yet';
+  }
+  function renderTasks() {
+    const list = $('taskList'); list.replaceChildren();
+    if (!data.tasks.length) {
+      const p=document.createElement('p'); p.className='small'; p.textContent='Your list is empty. Add the outcomes you need to complete today.'; list.append(p);
+    }
+    data.tasks.forEach((task,index)=>{
+      const card=document.createElement('div'); card.className='task'+(task.id===activeId?' active':'')+(task.done?' done':'');
+      const check=document.createElement('input'); check.type='checkbox'; check.className='check'; check.checked=!!task.done; check.setAttribute('aria-label','Mark '+task.title+' complete');
+      check.addEventListener('change',()=>{ task.done=check.checked; if(task.done && activeId===task.id){pauseTimer();activeId=data.tasks.find(t=>!t.done)?.id||null;resetForActive();} save(); render(); });
+      const content=document.createElement('div');
+      const title=document.createElement('div'); title.className='task-title'; title.textContent=task.title;
+      const meta=document.createElement('div'); meta.className='task-meta'; meta.textContent=`${task.category} · ${task.minutes} min planned`;
+      const tag=document.createElement('span'); tag.className='tag'; tag.textContent=task.done?'Completed':task.id===activeId?'Current task':`Priority ${index+1}`;
+      content.append(title,meta,tag);
+      const actions=document.createElement('div'); actions.className='task-actions';
+      const use=document.createElement('button'); use.className='icon-btn'+(task.id===activeId?' primary':''); use.textContent=task.id===activeId?'Selected':'Work on this'; use.disabled=task.done; use.addEventListener('click',()=>{pauseTimer();activeId=task.id;resetForActive();render();});
+      const del=document.createElement('button'); del.className='icon-btn'; del.textContent='×'; del.title='Delete task'; del.setAttribute('aria-label','Delete task '+task.title); del.addEventListener('click',()=>{if(activeId===task.id){pauseTimer();activeId=null;}data.tasks=data.tasks.filter(t=>t.id!==task.id);if(!activeId)activeId=data.tasks.find(t=>!t.done)?.id||null;resetForActive();save();render();});
+      actions.append(use,del); card.append(check,content,actions); list.append(card);
+    });
+    const active=data.tasks.find(t=>t.id===activeId && !t.done);
+    $('timerTask').textContent=active?active.title:'All tasks complete or no task selected';
+    $('timerSub').textContent=active?`${active.category} · ${active.minutes} minute estimate`:'Add or select a task to start a focus block.';
+    updateStats();
+  }
+  function renderDistractions() {
+    const list=$('distractionList'); list.replaceChildren();
+    if(!data.distractions.length){const p=document.createElement('p');p.className='small';p.textContent='No distractions logged yet.';list.append(p);return;}
+    data.distractions.slice(-8).reverse().forEach(item=>{const row=document.createElement('div');row.className='distraction-item';const txt=document.createElement('div');txt.textContent=item.text;const time=document.createElement('span');time.textContent=item.time;row.append(txt,time);list.append(row);});
+  }
+  const timeMins = value => { const [h,m]=value.split(':').map(Number); return h*60+m; };
+  const timeLabel = mins => `${String(Math.floor(mins/60)%24).padStart(2,'0')}:${String(mins%60).padStart(2,'0')}`;
+  function renderFixed(){const list=$('fixedList');list.replaceChildren();data.fixed.forEach((item,i)=>{const row=document.createElement('div');row.className='distraction-item';const label=document.createElement('div');label.textContent=`${item.start}–${item.end} · ${item.title}`;const remove=document.createElement('button');remove.className='icon-btn';remove.textContent='Remove';remove.addEventListener('click',()=>{data.fixed.splice(i,1);save();renderFixed();});row.append(label,remove);list.append(row);});}
+  function renderSchedule(){const list=$('scheduleList');list.replaceChildren();data.schedule.forEach(item=>{const row=document.createElement('div');row.className='schedule-item';const time=document.createElement('div');time.className='schedule-time';time.textContent=`${item.start}–${item.end}`;const content=document.createElement('div');const title=document.createElement('div');title.className='schedule-title';title.textContent=item.title;const detail=document.createElement('div');detail.className='schedule-detail';detail.textContent=item.kind==='fixed'?'Fixed commitment':`${item.minutes} min planned · ${item.category}`;content.append(title,detail);row.append(time,content);if(item.kind==='task'){const go=document.createElement('button');go.className='icon-btn';go.textContent='Make current';go.addEventListener('click',()=>{activeId=item.taskId;pauseTimer();breakMode=false;resetForActive();renderTasks();});row.append(go);}list.append(row);});}
+  function buildPlan(){const raw=$('brainDump').value.trim();if(!raw&&!data.tasks.length){$('planNotice').textContent='Add a few tasks in the brain dump first.';return;}const lines=raw.split(/\n|,(?=\s*(?:solve|finish|build|continue|send|write|study|do|complete|implement|review|work|practice|prepare|learn)\b)/i).map(s=>s.trim()).filter(Boolean);const parsed=lines.map(line=>{const match=line.match(/^(?:[-*•]|\d+[.)])\s*/);return (match?line.slice(match[0].length):line).trim();}).filter(Boolean);if(parsed.length){data.tasks=parsed.map((title,i)=>({id:Date.now().toString(36)+i+Math.random().toString(36).slice(2,5),title,category:/dsa|leetcode|algorithm|two.sum|problem/i.test(title)?'DSA':/client|outreach|freelanc|email/i.test(title)?'Freelancing':/backend|api|fastapi|database|resume project/i.test(title)?'Backend':'Study',minutes:/quick|small|reply|email/i.test(title)?25:/project|feature|implement|build/i.test(title)?75:50,done:false}));activeId=data.tasks[0]?.id||null;}const focus=Number($('planBreak').value)||50;let cursor=timeMins($('dayStart').value||'09:00');const fixed=data.fixed.map(x=>({...x,startMin:timeMins(x.start),endMin:timeMins(x.end)})).sort((a,b)=>a.startMin-b.startMin);const schedule=[];for(const f of fixed){if(f.startMin<cursor){if(f.endMin<=cursor)continue;$('planNotice').textContent='A fixed commitment overlaps your start time or another commitment. Check the schedule below.';}else{while(cursor+focus<=f.startMin&&data.tasks.some(t=>!t.done&&!schedule.some(s=>s.taskId===t.id))){const task=data.tasks.find(t=>!t.done&&!schedule.some(s=>s.taskId===t.id));const duration=Math.max(25,Math.min(task.minutes,focus));if(cursor+duration>f.startMin)break;schedule.push({kind:'task',taskId:task.id,title:task.title,category:task.category,minutes:duration,start:timeLabel(cursor),end:timeLabel(cursor+duration)});cursor+=duration;if(cursor+5<=f.startMin)cursor+=5;} }schedule.push({kind:'fixed',title:f.title,start:f.start,end:f.end});cursor=Math.max(cursor,f.endMin);}while(data.tasks.some(t=>!t.done&&!schedule.some(s=>s.taskId===t.id))){const task=data.tasks.find(t=>!t.done&&!schedule.some(s=>s.taskId===t.id));const duration=Math.max(25,Math.min(task.minutes,focus));schedule.push({kind:'task',taskId:task.id,title:task.title,category:task.category,minutes:duration,start:timeLabel(cursor),end:timeLabel(cursor+duration)});cursor+=duration+5;}data.schedule=schedule;data.finished=false;save();render();renderFixed();renderSchedule();$('planNotice').textContent=`Plan arranged through ${timeLabel(cursor)}. This is a first draft: estimates are approximate, and any unfinished task should move forward rather than cause you to abandon the day.`;}
+  async function planWithOllama(){const raw=$('brainDump').value.trim();if(!raw){$('aiStatus').textContent='Dump your tasks first.';return;}const base=$('ollamaUrl').value.trim().replace(/\/$/,'');const model=$('ollamaModel').value.trim();if(!base||!model){$('aiStatus').textContent='Enter the Ollama URL and the exact model name installed on your Mac.';return;}const focus=Number($('planBreak').value)||50;const now=timeMins($('dayStart').value||'09:00');const prompt=`You are a practical daily scheduling assistant. Return ONLY valid JSON, no markdown, with schema {"tasks":[{"title":"specific task outcome","category":"DSA|Backend|Freelancing|Study|Admin","minutes":50,"priority":1}],"schedule":[{"title":"task or commitment title","start":"HH:MM","end":"HH:MM","kind":"task|fixed","category":"DSA|Backend|Freelancing|Study|Admin","minutes":50,"priority":1}],"reasoning":"brief explanation","warnings":["..." ]}. User's raw task dump: ${raw}. Day starts at ${timeLabel(now)}. Focus preference: ${focus} minutes. Fixed commitments (must not overlap; schedule work around them): ${JSON.stringify(data.fixed)}. Current local time is ${new Date().toLocaleTimeString()}. Make a realistic schedule with 5-15 minute breaks between focus blocks, protect fixed commitments, prioritize important career tasks, avoid overloading the day, estimate sensible task durations, and do not schedule before start time. Keep times in 24-hour HH:MM format. If duration exceeds the available day, warn and defer lower priority work. Treat each separate task from the dump as a task. Do not invent fixed commitments.`;$('aiPlan').disabled=true;$('aiPlan').textContent='Planning…';$('aiStatus').textContent='Contacting your local Ollama model…';try{const response=await fetch(base+'/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model,stream:false,format:'json',messages:[{role:'system',content:'Output only valid JSON matching the requested schema. Be realistic, precise, and protect fixed commitments.'},{role:'user',content:prompt}],options:{temperature:0.2}})});if(!response.ok)throw new Error(`Ollama returned HTTP ${response.status}. Check that Ollama is running, the model exists, and browser access is allowed.`);const result=await response.json();const content=result.message?.content;if(!content)throw new Error('The model returned an empty response.');const parsed=JSON.parse(content);if(!Array.isArray(parsed.tasks)||!Array.isArray(parsed.schedule))throw new Error('The model response did not contain tasks and schedule arrays. Try again or use the basic planner.');data.tasks=parsed.tasks.map((t,i)=>({id:Date.now().toString(36)+i+Math.random().toString(36).slice(2,6),title:String(t.title||'Untitled task'),category:['DSA','Backend','Freelancing','Study','Admin'].includes(t.category)?t.category:'Study',minutes:Math.min(600,Math.max(5,Number(t.minutes)||focus)),done:false,priority:Number(t.priority)||i+1}));activeId=data.tasks[0]?.id||null;const taskByTitle=new Map(data.tasks.map(t=>[t.title,t]));data.schedule=parsed.schedule.map(s=>{const task=taskByTitle.get(s.title);return {kind:s.kind==='fixed'?'fixed':'task',taskId:task?.id||null,title:String(s.title||'Task'),category:s.category||task?.category||'Study',minutes:Number(s.minutes)||task?.minutes||focus,start:String(s.start||''),end:String(s.end||'')};});data.finished=false;save();render();renderSchedule();$('planNotice').textContent='AI plan created. '+String(parsed.reasoning||'Review the times and fixed commitments before starting.');$('aiStatus').textContent=(Array.isArray(parsed.warnings)&&parsed.warnings.length?'Planner warnings: '+parsed.warnings.join(' '):'Ollama responded successfully. The schedule is generated locally by your selected model.')+' Check the schedule for any incorrect times.';}catch(error){$('aiStatus').textContent=`Could not use Ollama: ${error.message} If this page is running inside a hosted preview, localhost refers to that preview environment, not your Mac. Open the site locally on your Mac; Ollama may also need browser CORS access configured.`;}finally{$('aiPlan').disabled=false;$('aiPlan').textContent='Ask Ollama to arrange my day';}}
+  function render(){renderTasks();renderDistractions();renderFixed();renderSchedule();$('wins').value=data.review.wins||'';$('blockers').value=data.review.blockers||'';$('finishedBox').classList.toggle('visible',!!data.finished);}
+  function pauseTimer(){running=false;if(tickHandle){clearInterval(tickHandle);tickHandle=null;}lastTick=0;$('startPause').textContent='Resume focus';}
+  function resetForActive(){const t=data.tasks.find(t=>t.id===activeId);blockSeconds=(t?Math.min(90,Math.max(5,t.minutes)):50)*60;remaining=blockSeconds;$('clock').textContent=fmt(remaining);$('startPause').textContent='Start focus';$('timerTask').textContent=t?t.title:'Select a task to begin';}
+  function tick(){const now=Date.now();if(lastTick){const elapsed=Math.max(0,Math.floor((now-lastTick)/1000));if(elapsed>0){if(breakMode){breakRemaining-=elapsed;}else{remaining-=elapsed;data.focusedSeconds+=elapsed;}lastTick=now;save();}}
+    if(breakMode){$('clock').textContent=fmt(breakRemaining);$('timerSub').textContent='Break time. Step away from the screen, stretch, or get water.';if(breakRemaining<=0){pauseTimer();breakMode=false;$('breakBanner').classList.remove('visible');$('timerSub').textContent='Break complete. Return to the next task.';$('startPause').textContent='Start focus';}return;}
+    $('clock').textContent=fmt(remaining);updateStats();
+    if(remaining<=0){pauseTimer();data.sessions++;save();breakMode=true;breakRemaining=data.sessions%4===0?15*60:5*60;$('breakBanner').textContent=`Focus block complete. Take a ${breakRemaining/60}-minute break now. The timer is ready for your break.`;$('breakBanner').classList.add('visible');$('timerSub').textContent='Focus block complete. Start your break timer.';$('startPause').textContent='Start break';remaining=0;$('clock').textContent=fmt(breakRemaining);updateStats();}
+  }
+  $('addFixed').addEventListener('click',()=>{const title=$('fixedInput').value.trim(),start=$('fixedStart').value,end=$('fixedEnd').value;if(!title||!start||!end||timeMins(end)<=timeMins(start)){$('fixedInput').focus();return;}data.fixed.push({title,start,end});data.fixed.sort((a,b)=>timeMins(a.start)-timeMins(b.start));$('fixedInput').value='';save();renderFixed();});
+  $('buildPlan').addEventListener('click',buildPlan);
+  $('aiPlan').addEventListener('click',planWithOllama);
+  $('clearDump').addEventListener('click',()=>{$('brainDump').value='';});
+  $('addTask').addEventListener('click',()=>{const title=$('taskInput').value.trim();if(!title){$('taskInput').focus();return;}const task={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),title,category:$('taskCategory').value,minutes:Math.min(600,Math.max(5,Number($('taskMinutes').value)||50)),done:false};data.tasks.push(task);if(!activeId)activeId=task.id;$('taskInput').value='';data.finished=false;save();render();if(data.tasks.length===1)resetForActive();});
+  $('taskInput').addEventListener('keydown',e=>{if(e.key==='Enter')$('addTask').click();});
+  $('startPause').addEventListener('click',()=>{
+    if(running){pauseTimer();save();return;}
+    if(breakMode){running=true;lastTick=Date.now();$('startPause').textContent='Pause break';tickHandle=setInterval(tick,1000);return;}
+    if(remaining<=0){remaining=blockSeconds;}
+    const t=data.tasks.find(t=>t.id===activeId&&!t.done);if(!t){$('timerSub').textContent='Select an unfinished task before starting.';return;}
+    running=true;lastTick=Date.now();$('startPause').textContent='Pause';tickHandle=setInterval(tick,1000);
+  });
+  $('resetTimer').addEventListener('click',()=>{pauseTimer();resetForActive();});
+  $('logDistraction').addEventListener('click',()=>{const text=$('distractionInput').value.trim();if(!text){$('distractionInput').focus();return;}data.distractions.push({text,time:new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})});$('distractionInput').value='';save();renderDistractions();});
+  $('distractionInput').addEventListener('keydown',e=>{if(e.key==='Enter')$('logDistraction').click();});
+  $('wins').addEventListener('input',()=>{data.review.wins=$('wins').value;save();});$('blockers').addEventListener('input',()=>{data.review.blockers=$('blockers').value;save();});
+  $('finishDay').addEventListener('click',()=>{pauseTimer();data.review.wins=$('wins').value;data.review.blockers=$('blockers').value;data.finished=true;save();const done=data.tasks.filter(t=>t.done).length;const mins=totalMinutes();$('finishedSummary').textContent=`Completed ${done} of ${data.tasks.length} tasks · ${mins} focused minutes · ${data.distractions.length} distractions logged. Your review is saved in this browser.`;$('finishedBox').classList.add('visible');});
+  window.addEventListener('beforeunload',save);
+  render();
+  if(activeId)resetForActive();else $('clock').textContent=fmt(remaining);
+})();
+</script>
+</body>
+</html>
