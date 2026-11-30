@@ -2,18 +2,18 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Focus Day — SkillBridge Client Demo & Technical Architecture</title>
+<title>SkillBridge Capability Demonstration — Focus Day Microservice</title>
 <style>
   @page {
     size: A4;
-    margin: 16mm 16mm 16mm 16mm;
+    margin: 14mm 15mm 14mm 15mm;
     @bottom-right {
-      content: "SkillBridge Client Demo | Page " counter(page) " of " counter(pages);
+      content: "SkillBridge Client Demonstration | Page " counter(page) " of " counter(pages);
       font-size: 8pt;
       color: #69766f;
     }
     @bottom-left {
-      content: "Confidential · Property of SkillBridge (Mr. Yash Jha)";
+      content: "Confidential · SkillBridge (Founded by Mr. Yash Jha)";
       font-size: 8pt;
       color: #69766f;
     }
@@ -25,12 +25,12 @@
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     color: #1b2520;
     background: #ffffff;
-    line-height: 1.5;
-    font-size: 10pt;
+    line-height: 1.48;
+    font-size: 9.8pt;
     position: relative;
   }
   
-  /* Diagonal SkillBridge Watermark on each page */
+  /* Diagonal Watermark on each page */
   .page {
     page-break-after: always;
     position: relative;
@@ -45,48 +45,41 @@
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%) rotate(-32deg);
-    font-size: 46pt;
+    font-size: 42pt;
     font-weight: 900;
-    color: rgba(36, 91, 77, 0.065);
+    color: rgba(36, 91, 77, 0.06);
     text-transform: uppercase;
     letter-spacing: 0.12em;
     pointer-events: none;
     z-index: 100;
     white-space: nowrap;
-    border: 4px dashed rgba(36, 91, 77, 0.08);
-    padding: 18px 45px;
-    border-radius: 16px;
+    border: 3.5px dashed rgba(36, 91, 77, 0.08);
+    padding: 16px 40px;
+    border-radius: 14px;
     text-align: center;
-    line-height: 1.2;
+    line-height: 1.25;
   }
   .watermark span {
     display: block;
-    font-size: 20pt;
-    letter-spacing: 0.25em;
+    font-size: 18pt;
+    letter-spacing: 0.22em;
     font-weight: 700;
-    color: rgba(36, 91, 77, 0.055);
-    margin-top: 6px;
+    color: rgba(36, 91, 77, 0.05);
+    margin-top: 4px;
   }
 
-  /* Cover Page */
-  .cover {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    padding-top: 25px;
-    padding-bottom: 10px;
-  }
+  /* Header & Branding */
   .header-tag-row {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 18px;
-    border-bottom: 2px solid #245b4d;
-    padding-bottom: 10px;
+    margin-bottom: 14px;
+    border-bottom: 2.5px solid #245b4d;
+    padding-bottom: 8px;
   }
   .company-brand {
     font-size: 13pt;
-    font-weight: 800;
+    font-weight: 850;
     letter-spacing: -0.02em;
     color: #245b4d;
     display: flex;
@@ -99,7 +92,7 @@
     padding: 2px 8px;
     border-radius: 4px;
     font-size: 9pt;
-    font-weight: 700;
+    font-weight: 800;
   }
   .demo-badge {
     display: inline-block;
@@ -113,120 +106,85 @@
     letter-spacing: 0.08em;
     text-transform: uppercase;
   }
+  
   .cover-title {
-    font-size: 28pt;
+    font-size: 26pt;
     font-weight: 850;
     color: #1b2520;
     line-height: 1.15;
     letter-spacing: -0.035em;
-    margin: 0 0 10px 0;
+    margin: 0 0 8px 0;
   }
   .cover-title span {
     color: #245b4d;
   }
   .cover-subtitle {
-    font-size: 12.5pt;
+    font-size: 11.8pt;
     color: #4b5852;
     line-height: 1.45;
-    max-width: 95%;
-    margin: 0 0 24px 0;
+    margin: 0 0 16px 0;
   }
+
+  /* Founder statement card */
+  .statement-box {
+    background: #f7faf8;
+    border: 1.5px solid #245b4d;
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-bottom: 16px;
+    position: relative;
+  }
+  .statement-box-badge {
+    position: absolute;
+    top: -10px;
+    left: 16px;
+    background: #245b4d;
+    color: #ffffff;
+    font-size: 7.5pt;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 2px 10px;
+    border-radius: 4px;
+  }
+  .statement-box p {
+    margin: 0 0 8px 0;
+    font-size: 9.3pt;
+    color: #1f2e27;
+    line-height: 1.5;
+  }
+  .statement-box p:last-child {
+    margin-bottom: 0;
+  }
+
   .cover-meta-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 12px;
-    padding: 16px;
+    gap: 10px;
+    padding: 12px 14px;
     background: #f5f6f2;
     border: 1px solid #dce3dd;
-    border-radius: 10px;
-    margin-bottom: 22px;
+    border-radius: 8px;
+    margin-bottom: 16px;
   }
   .meta-item strong {
     display: block;
-    font-size: 7.5pt;
+    font-size: 7.2pt;
     text-transform: uppercase;
     color: #69766f;
     letter-spacing: 0.08em;
-    margin-bottom: 3px;
+    margin-bottom: 2px;
   }
   .meta-item span {
-    font-size: 10pt;
-    font-weight: 700;
-    color: #1b2520;
-  }
-  .cover-preview {
-    width: 100%;
-    border-radius: 10px;
-    border: 1px solid #dce3dd;
-    box-shadow: 0 6px 20px rgba(0,0,0,0.06);
-    margin-bottom: 15px;
-  }
-  
-  /* Section Styles */
-  h1 {
-    font-size: 17pt;
-    font-weight: 800;
-    letter-spacing: -0.03em;
-    color: #1b2520;
-    margin: 0 0 12px 0;
-    border-bottom: 2px solid #e7eee9;
-    padding-bottom: 6px;
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-  }
-  h1 .section-tag {
-    font-size: 8pt;
-    font-weight: 700;
-    color: #245b4d;
-    background: #e7eee9;
-    padding: 3px 8px;
-    border-radius: 4px;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-  }
-  h2 {
-    font-size: 12.5pt;
+    font-size: 9.5pt;
     font-weight: 750;
-    letter-spacing: -0.02em;
-    color: #245b4d;
-    margin: 18px 0 6px 0;
-  }
-  p {
-    margin: 0 0 10px 0;
-    color: #2c3832;
-    font-size: 9.8pt;
-  }
-  
-  .card-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-    margin: 12px 0;
-  }
-  .card {
-    background: #f9faf8;
-    border: 1px solid #dce3dd;
-    border-radius: 9px;
-    padding: 12px 14px;
-  }
-  .card h4 {
-    margin: 0 0 4px 0;
-    font-size: 10.5pt;
-    font-weight: 750;
-    color: #245b4d;
-  }
-  .card p {
-    font-size: 9pt;
-    color: #55635c;
-    margin: 0;
-    line-height: 1.4;
+    color: #1b2520;
   }
 
   .figure {
-    margin: 14px 0;
+    margin: 12px 0;
     border: 1px solid #dce3dd;
-    border-radius: 9px;
+    border-radius: 8px;
     overflow: hidden;
     background: #f5f6f2;
     page-break-inside: avoid;
@@ -238,29 +196,89 @@
   }
   .figure-caption {
     padding: 6px 12px;
-    font-size: 8pt;
+    font-size: 7.8pt;
     color: #55635c;
     background: #f5f6f2;
     border-top: 1px solid #dce3dd;
     font-weight: 600;
   }
+
+  h1 {
+    font-size: 16pt;
+    font-weight: 850;
+    letter-spacing: -0.03em;
+    color: #1b2520;
+    margin: 0 0 10px 0;
+    border-bottom: 2px solid #e7eee9;
+    padding-bottom: 6px;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+  h1 .section-tag {
+    font-size: 7.8pt;
+    font-weight: 750;
+    color: #245b4d;
+    background: #e7eee9;
+    padding: 2px 8px;
+    border-radius: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  h2 {
+    font-size: 12pt;
+    font-weight: 750;
+    letter-spacing: -0.02em;
+    color: #245b4d;
+    margin: 16px 0 6px 0;
+  }
+  p {
+    margin: 0 0 10px 0;
+    color: #2c3832;
+    font-size: 9.6pt;
+  }
   
+  .card-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin: 10px 0;
+  }
+  .card {
+    background: #f9faf8;
+    border: 1px solid #dce3dd;
+    border-radius: 8px;
+    padding: 10px 12px;
+  }
+  .card h4 {
+    margin: 0 0 4px 0;
+    font-size: 10pt;
+    font-weight: 750;
+    color: #245b4d;
+  }
+  .card p {
+    font-size: 8.8pt;
+    color: #55635c;
+    margin: 0;
+    line-height: 1.4;
+  }
+
   table {
     width: 100%;
     border-collapse: collapse;
     margin: 12px 0;
-    font-size: 9pt;
+    font-size: 8.8pt;
     page-break-inside: avoid;
   }
   th, td {
-    padding: 8px 10px;
+    padding: 7px 10px;
     text-align: left;
     border-bottom: 1px solid #dce3dd;
   }
   th {
     background: #f5f6f2;
     color: #245b4d;
-    font-weight: 700;
+    font-weight: 750;
     text-transform: uppercase;
     font-size: 7.5pt;
     letter-spacing: 0.05em;
@@ -271,41 +289,43 @@
     border-left: 4px solid #245b4d;
     padding: 10px 14px;
     border-radius: 0 8px 8px 0;
-    margin: 12px 0;
-    font-size: 9.3pt;
+    margin: 10px 0;
+    font-size: 9.2pt;
   }
   .callout strong {
     color: #245b4d;
   }
 
-  .confidential-box {
-    background: #fffbeb;
-    border: 1px solid #fef3c7;
-    border-left: 4px solid #f59e0b;
-    padding: 10px 14px;
-    border-radius: 0 8px 8px 0;
+  .capabilities-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
     margin: 14px 0;
-    font-size: 8.5pt;
-    color: #78350f;
-    line-height: 1.45;
+  }
+  .cap-box {
+    border: 1px solid #dce3dd;
+    background: #fdfdfd;
+    border-radius: 8px;
+    padding: 12px;
+  }
+  .cap-box strong {
+    color: #245b4d;
+    font-size: 9.8pt;
+    display: block;
+    margin-bottom: 4px;
+  }
+  .cap-box p {
+    font-size: 8.8pt;
+    color: #4f5d56;
+    margin: 0;
   }
 
-  ul {
-    margin: 0 0 12px 0;
-    padding-left: 18px;
-  }
-  li {
-    margin-bottom: 4px;
-    color: #2c3832;
-    font-size: 9.3pt;
-  }
-  
   .footer-note {
-    font-size: 8pt;
+    font-size: 7.8pt;
     color: #7c8882;
     border-top: 1px solid #e7eee9;
-    padding-top: 8px;
-    margin-top: 18px;
+    padding-top: 6px;
+    margin-top: 14px;
     display: flex;
     justify-content: space-between;
   }
@@ -313,7 +333,7 @@
 </head>
 <body>
 
-<!-- PAGE 1: TITLE & EXECUTIVE SUMMARY -->
+<!-- PAGE 1: TITLE & FOUNDER STATEMENT -->
 <div class="page cover">
   <div class="watermark">
     SKILLBRIDGE
@@ -324,15 +344,28 @@
     <div class="header-tag-row">
       <div class="company-brand">
         <span class="pill">SkillBridge</span>
-        <span>Startup Innovation Lab</span>
+        <span>Startup Innovation Lab · Founded by Mr. Yash Jha</span>
       </div>
       <div class="demo-badge">Client Demonstration Preview</div>
     </div>
 
     <h1 class="cover-title">Focus Day <span>—</span><br>Autonomous Cognitive Work System</h1>
     <p class="cover-subtitle">
-      A proprietary, local-first executive productivity operating system developed by SkillBridge. Synthesizes unstructured cognitive brain dumps into deterministic, conflict-free time-blocked execution schedules powered by on-device AI.
+      A specialized microservice demonstration engineered by <strong>SkillBridge</strong> to showcase our internal standards for on-device AI synthesis, deterministic scheduling algorithms, and responsive local-first architectures.
     </p>
+
+    <div class="statement-box">
+      <span class="statement-box-badge">Founder's Note to Prospective Clients</span>
+      <p>
+        <strong>Welcome:</strong> SkillBridge is an AI and software innovation startup founded by <strong>Mr. Yash Jha</strong>. We design and deliver high-performance, full-stack microservices, agentic workflows, and production systems for clients who demand technical rigor.
+      </p>
+      <p>
+        <strong>Proven Track Record:</strong> We have built and delivered these kinds of complex, AI-driven platforms before. <strong>Focus Day is one microservice within SkillBridge's broader product ecosystem</strong>, presented here as a concrete, working demonstration of the engineering level, architectural elegance, and rapid execution velocity happening inside SkillBridge.
+      </p>
+      <p>
+        <em>Everything you see in this demonstration represents the benchmark of craftsmanship and reliability we bring to client projects.</em>
+      </p>
+    </div>
 
     <div class="cover-meta-grid">
       <div class="meta-item">
@@ -344,22 +377,18 @@
         <span>Mr. Yash Jha</span>
       </div>
       <div class="meta-item">
-        <strong>Target Tier</strong>
-        <span>Enterprise & Executive</span>
+        <strong>Component</strong>
+        <span>Microservice Demo</span>
       </div>
       <div class="meta-item">
-        <strong>Deployment Status</strong>
-        <span>Client Demo / Ready</span>
+        <strong>Status</strong>
+        <span>Production Grade</span>
       </div>
     </div>
 
-    <div class="confidential-box">
-      <strong>Proprietary & Confidential Notice:</strong> This technology demonstration and documentation represent proprietary intellectual property developed by <strong>Mr. Yash Jha</strong> for his startup, <strong>SkillBridge</strong>. Provided strictly under confidentiality for client evaluation, prospective enterprise licensing, and strategic collaboration.
-    </div>
-
-    <div class="figure" style="box-shadow: 0 6px 20px rgba(0,0,0,0.07); margin-top: 12px;">
+    <div class="figure" style="box-shadow: 0 4px 16px rgba(0,0,0,0.06); margin-top: 4px;">
       <img src="file:///Users/yashjha/Documents/focus-day/docs/assets/01_dashboard_full.png" alt="Focus Day Interface">
-      <div class="figure-caption">Figure 1.0: Focus Day unified workspace — Unstructured Brain Dump, Dynamic Schedule Synthesis, Single-Task Execution Queue, and Pomodoro Engine.</div>
+      <div class="figure-caption">Figure 1.0: Focus Day microservice interface — Brain Dump ingestion, conflict-free scheduling, prioritized execution queue, and Pomodoro engine.</div>
     </div>
   </div>
 
@@ -377,42 +406,42 @@
   </div>
 
   <h1>
-    <span>1. Executive Architecture & Strategic Value</span>
-    <span class="section-tag">SkillBridge Core</span>
+    <span>1. The Focus Day Microservice: Vision & Workflow</span>
+    <span class="section-tag">SkillBridge Architecture</span>
   </h1>
   
   <p>
-    In high-stakes technical, consulting, and engineering domains, knowledge workers suffer from severe cognitive fragmentation. Traditional project management software (Jira, Linear, Asana, Notion) are <em>passive record stores</em>—they accumulate hundreds of static tickets but do nothing to bridge the gap between human intention and temporal reality.
+    Inside SkillBridge, Focus Day serves as a standalone cognitive microservice designed to address a universal pain point: <em>task overwhelm and cognitive fragmentation</em>. While enterprise tools accumulate static lists, Focus Day acts as an autonomous executive secretary that translates raw human intention into mathematically scheduled, realistic execution blocks.
   </p>
 
   <div class="callout">
-    <strong>The SkillBridge Paradigm:</strong> Focus Day solves the friction between <em>task accumulation</em> and <em>execution execution</em> by introducing an autonomous AI secretary that guarantees mathematical feasibility, protects fixed client commitments, and eliminates decision fatigue.
+    <strong>Demonstration Objective:</strong> To show prospective clients how SkillBridge takes ambiguous human inputs (unstructured text) and reliably turns them into deterministic, actionable, conflict-free system outputs using local AI models.
   </div>
 
   <h2>Proprietary 4-Stage Operational Pipeline</h2>
 
   <div class="card-grid">
     <div class="card">
-      <h4>1. High-Bandwidth Brain Dump</h4>
-      <p>Zero-friction plain-text capture. Users offload raw tasks, unstructured notes, and scattered reminders without manual tagging, categorization, or dropdowns.</p>
+      <h4>1. Zero-Friction Brain Dump</h4>
+      <p>Users offload scattered thoughts, tasks, and notes in plain text without manual categorization, priority matrices, or dropdown fatigue.</p>
     </div>
     <div class="card">
       <h4>2. Deterministic AI Schedule Synthesis</h4>
-      <p>SkillBridge's local inference engine estimates duration bounds, enforces break intervals, and routes work blocks dynamically around immovable client meetings and gym commitments.</p>
+      <p>SkillBridge's local inference engine estimates task durations, enforces break buffers, and routes deep work blocks around immovable commitments (gym, meetings).</p>
     </div>
     <div class="card">
       <h4>3. Single-Task Execution Lock</h4>
-      <p>Eliminates context switching by enforcing a strict single-task queue. The active deliverable is paired with a synchronized focus clock and real-time session tracking.</p>
+      <p>Eliminates context switching by locking focus on exactly one active deliverable, paired with synchronized countdown timers and state tracking.</p>
     </div>
     <div class="card">
-      <h4>4. Distraction Interception & Retrospective</h4>
-      <p>Intrusive thoughts and sudden impulses are neutralized via the Distraction Parking Lot, culminating in an end-of-day tangible output retrospective.</p>
+      <h4>4. Distraction Parking Lot & Review</h4>
+      <p>Intrusive thoughts are captured instantly without breaking flow state, followed by an evening retrospective measuring tangible outputs shipped.</p>
     </div>
   </div>
 
-  <h2>Intelligent Constraint-Based Daily Planner</h2>
+  <h2>Constraint-Based Daily Planner in Action</h2>
   <p>
-    Shown below is the scheduling interface in action. The user sets day boundaries (e.g. 09:00), focus interval style (50m deep work / 10m break), and locks fixed commitments (e.g. 14:00–15:30 Client Sync & Training). The system constructs a collision-free chronological timeline:
+    The scheduling engine analyzes user constraints (start time, focus style, and fixed immovable blocks like meetings or gym sessions). The algorithm constructs a collision-free chronological timeline:
   </p>
 
   <div class="figure">
@@ -439,22 +468,22 @@
   </h1>
   
   <p>
-    A schedule is useless if an application fails during live execution. SkillBridge engineered Focus Day around three behavioral psychology guardrails that enforce deep flow states:
+    A system is only as good as its real-world execution. SkillBridge engineered Focus Day around three behavioral psychology mechanisms that enforce deep flow states during execution:
   </p>
 
-  <h2>A. Single-Task Prioritized Execution Queue</h2>
+  <h2>A. Single-Task Prioritized Queue</h2>
   <p>
-    Multitasking degrades cognitive throughput by up to 40%. Focus Day surfaces one clear active task with visual high-contrast indicators, categorizing tasks across domains (Backend, DSA, Freelancing, Study, Admin) with explicit minute allocations.
+    Multitasking degrades cognitive throughput by up to 40%. Focus Day highlights a single active task, categorizing it across domains (Backend, DSA, Freelancing, Study, Admin) with explicit minute allocations.
   </p>
 
   <h2>B. Synchronized Focus & Recovery Timer</h2>
   <p>
-    Built-in countdown intervals (50m focus / 10m recovery). When a block concludes, the system triggers an unavoidable break banner, protecting the user from mental fatigue and preserving sustained throughput across 8+ hour workloads.
+    Built-in countdown intervals (50m focus / 10m recovery). When a block concludes, the system triggers an unavoidable break banner, protecting the user from mental fatigue across demanding workdays.
   </p>
 
   <div class="figure">
     <img src="file:///Users/yashjha/Documents/focus-day/docs/assets/03_execution_queue.png" alt="Execution Queue and Review">
-    <div class="figure-caption">Figure 3.0: Categorized execution queue with active task prioritization and end-of-day deliverable verification.</div>
+    <div class="figure-caption">Figure 3.0: Categorized execution queue with active task indicator and end-of-day deliverable verification.</div>
   </div>
 
   <div class="card-grid">
@@ -479,7 +508,7 @@
   </div>
 </div>
 
-<!-- PAGE 4: TECHNICAL ARCHITECTURE & CLIENT VALUE -->
+<!-- PAGE 4: SKILLBRIDGE CAPABILITIES & CLIENT ENGAGEMENT -->
 <div class="page">
   <div class="watermark">
     SKILLBRIDGE
@@ -487,65 +516,74 @@
   </div>
 
   <h1>
-    <span>3. Engineering Caliber & Commercial Roadmap</span>
-    <span class="section-tag">Enterprise Tier</span>
+    <span>3. SkillBridge Capabilities & Engineering Caliber</span>
+    <span class="section-tag">What We Build</span>
   </h1>
 
   <p>
-    Focus Day was architected under the direction of <strong>Mr. Yash Jha</strong> with an uncompromising <strong>Zero-Cloud, High-Performance, Privacy-First</strong> standard. It eliminates cloud API recurring costs, removes third-party data tracking, and provides sub-5ms responsiveness.
+    Focus Day demonstrates the level of speed, security, and elegance that <strong>SkillBridge</strong> delivers. Our team, led by <strong>Mr. Yash Jha</strong>, has a proven track record of architecting, building, and delivering bespoke systems for enterprise and startup clients.
   </p>
 
-  <h2>Technical Architecture Matrix</h2>
+  <h2>What SkillBridge Can Build For Your Organization</h2>
+
+  <div class="capabilities-grid">
+    <div class="cap-box">
+      <strong>1. AI-Native Platforms & Multi-Agent Systems</strong>
+      <p>We build production-ready agentic architectures, RAG pipelines with semantic timestamp retrieval, structured JSON generation, and custom LLM integrations (Local Ollama, OpenAI, Anthropic, Groq).</p>
+    </div>
+    <div class="cap-box">
+      <strong>2. High-Performance Distributed Microservices</strong>
+      <p>Robust, async APIs in FastAPI (Python) and Go. Database design with SQLAlchemy, PostgreSQL, and SQLite. Docker multi-stage builds, cloud CI/CD, and sub-10ms response latencies.</p>
+    </div>
+    <div class="cap-box">
+      <strong>3. Local-First & Privacy-Compliant Solutions</strong>
+      <p>Zero-cloud, on-device AI implementations compliant with strict HIPAA and GDPR privacy mandates. Zero cloud API billing overhead and 100% offline-first resilience.</p>
+    </div>
+    <div class="cap-box">
+      <strong>4. Bespoke Enterprise Full-Stack Applications</strong>
+      <p>Modern React 18, TypeScript, and Vite single-page applications with bespoke design systems, warm editorial typography, real-time WebSockets, and seamless state management.</p>
+    </div>
+  </div>
+
+  <h2>Microservice Technical Benchmark</h2>
 
   <table>
     <thead>
       <tr>
-        <th>Subsystem</th>
-        <th>Technology</th>
-        <th>Architectural Justification & Caliber</th>
+        <th>Engineering Dimension</th>
+        <th>SkillBridge Standard</th>
+        <th>Client Benefit</th>
       </tr>
     </thead>
     <tbody>
       <tr>
-        <td><strong>Frontend Engine</strong></td>
-        <td>Vanilla ES6+, Modern HTML5, Reactive CSS Tokens</td>
-        <td>Zero framework runtime overhead; sub-5ms DOM updates; adaptive light/dark surface tokens; 100% offline-first bundle.</td>
+        <td><strong>Latency & Performance</strong></td>
+        <td>Sub-5ms DOM updates; zero external framework bloat</td>
+        <td>Instantaneous user experience; zero browser lag</td>
       </tr>
       <tr>
-        <td><strong>Local API Bridge</strong></td>
-        <td>Python 3 Standard Library (<code>http.server</code>, <code>urllib</code>)</td>
-        <td>Zero <code>pip</code> dependencies; zero Docker footprint; secure non-root localhost socket binding (<code>127.0.0.1</code>).</td>
+        <td><strong>Operational Cost</strong></td>
+        <td>Local on-device AI inference via native Python proxy</td>
+        <td>$0 recurring monthly API costs per seat</td>
       </tr>
       <tr>
-        <td><strong>AI Inference Core</strong></td>
-        <td>Ollama (<code>qwen2.5-coder:7b</code> / Llama 3)</td>
-        <td>Deterministic structured JSON schema generation (temperature 0.2); $0 operational API billing; 100% on-device private data.</td>
+        <td><strong>Data Security</strong></td>
+        <td>Client-side encrypted LocalStorage schema</td>
+        <td>Zero tracking, zero cookies, zero enterprise data leaks</td>
       </tr>
       <tr>
-        <td><strong>Data Persistence</strong></td>
-        <td>Client-Side Encrypted LocalStorage Schema</td>
-        <td>Complete privacy compliance (HIPAA / GDPR safe); zero remote telemetry; instantaneous zero-latency state recovery.</td>
+        <td><strong>Delivery Velocity</strong></td>
+        <td>Modular microservice design; rapid prototyping to production</td>
+        <td>Weeks to market instead of months</td>
       </tr>
     </tbody>
   </table>
 
-  <h2>Commercialization, Enterprise Roadmap & Customization</h2>
-  <p>
-    For enterprise clients and partners seeking to integrate or white-label SkillBridge's technology, the platform is engineered for seamless scalability:
-  </p>
-
-  <ul>
-    <li><strong>Multi-Device Cloud Synchronization</strong>: Ready-to-dock PostgreSQL / Supabase backend for real-time synchronization between desktop, iPad, and iPhone clients.</li>
-    <li><strong>Two-Way Calendar Synchronization</strong>: Live bidirectional webhooks integrating Google Calendar, Microsoft Outlook, and Apple iCal to auto-import client meetings.</li>
-    <li><strong>Enterprise Team Analytics</strong>: Squad-level productivity rollups tracking aggregate focused hours and end-of-day sprint deliverables for remote engineering teams.</li>
-    <li><strong>Multi-Provider AI Gateway</strong>: Turnkey configuration to swap between on-device local models and private enterprise LLM endpoints (OpenAI GPT-4o, Anthropic Claude 3.5 Sonnet, or Groq LPU).</li>
-  </ul>
-
-  <div class="callout" style="margin-top: 18px;">
-    <strong>Inquiries, Licensing & Client Demonstrations:</strong><br>
-    This project is presented as an active demonstration of <strong>SkillBridge</strong>'s software engineering capabilities.<br>
-    <strong>Founder & Chief Architect:</strong> Mr. Yash Jha<br>
-    <strong>GitHub Repository:</strong> <a href="https://github.com/YashJha22/focus-day" style="color: #245b4d; font-weight: 700; text-decoration: none;">https://github.com/YashJha22/focus-day</a>
+  <div class="callout" style="margin-top: 14px;">
+    <strong>Let's Build Together:</strong><br>
+    This demonstration illustrates only a fraction of what SkillBridge creates. If you have an AI platform, microservice, or complex software system that needs to be built with this standard of engineering, we are ready to partner with you.<br>
+    <strong>Founder & Chief Architect:</strong> Mr. Yash Jha · <strong>Startup:</strong> SkillBridge<br>
+    <strong>GitHub Demo:</strong> <a href="https://github.com/YashJha22/focus-day" style="color: #245b4d; font-weight: 700; text-decoration: none;">https://github.com/YashJha22/focus-day</a>
   </div>
 
   <div class="footer-note">
