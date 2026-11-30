@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>SkillBridge — Client Capability Demo (Focus Day Microservice)</title>
+<title>Focus Day — Client Capability Demo | Build With Yash</title>
 <style>
   @page {
     size: A4;
@@ -13,27 +13,22 @@
   body {
     margin: 0;
     padding: 0;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    color: #1a2420;
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
+    color: #1c1f1d;
     background: #ffffff;
-    line-height: 1.5;
-    font-size: 9.8pt;
+    line-height: 1.62;
+    font-size: 10.2pt;
+    -webkit-font-smoothing: antialiased;
   }
 
-  /* Every page has the SkillBridge Blueprint grid + watermark + frame */
   .page {
     width: 210mm;
     height: 297mm;
-    padding: 16mm 16mm 18mm 16mm;
+    padding: 18mm 20mm 16mm 20mm;
     position: relative;
     overflow: hidden;
     page-break-after: always;
-    background-color: #ffffff;
-    /* Subtle SkillBridge Blueprint Grid */
-    background-image:
-      linear-gradient(rgba(36, 91, 77, 0.045) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(36, 91, 77, 0.045) 1px, transparent 1px);
-    background-size: 12mm 12mm;
+    background: #ffffff;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -42,577 +37,466 @@
     page-break-after: avoid;
   }
 
-  /* Blueprint Border Frame */
-  .blueprint-frame {
-    position: absolute;
-    top: 8mm;
-    left: 8mm;
-    right: 8mm;
-    bottom: 8mm;
-    border: 1.2px solid rgba(36, 91, 77, 0.25);
-    pointer-events: none;
-    z-index: 1;
-  }
-  .blueprint-frame::before {
-    content: "";
-    position: absolute;
-    top: 3px;
-    left: 3px;
-    right: 3px;
-    bottom: 3px;
-    border: 0.5px dashed rgba(36, 91, 77, 0.2);
-  }
-
-  /* Diagonal Watermark on EVERY page */
-  .watermark {
+  /* Subtle Official SkillBridge Logo Watermark on every page */
+  .watermark-logo {
     position: absolute;
     top: 50%;
     left: 50%;
-    transform: translate(-50%, -50%) rotate(-32deg);
-    font-size: 46pt;
-    font-weight: 900;
-    color: rgba(36, 91, 77, 0.065);
-    text-transform: uppercase;
-    letter-spacing: 0.14em;
+    transform: translate(-50%, -50%) rotate(-28deg);
+    width: 135mm;
+    opacity: 0.055;
     pointer-events: none;
-    z-index: 50;
-    white-space: nowrap;
-    border: 4px solid rgba(36, 91, 77, 0.08);
-    padding: 16px 42px;
-    border-radius: 14px;
-    text-align: center;
-    line-height: 1.15;
-  }
-  .watermark span {
-    display: block;
-    font-size: 14pt;
-    letter-spacing: 0.28em;
-    font-weight: 700;
-    color: rgba(36, 91, 77, 0.06);
-    margin-top: 6px;
+    z-index: 1;
+    filter: grayscale(100%);
   }
 
-  /* Blueprint Top Strip */
-  .bp-header {
+  /* Minimal Top Header with Official SkillBridge Logo */
+  .page-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    border-bottom: 2px solid #245b4d;
-    padding-bottom: 7px;
-    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 0.75px solid #e2e6e4;
+    margin-bottom: 22px;
     position: relative;
-    z-index: 10;
+    z-index: 5;
   }
-  .bp-brand {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 11.5pt;
-    font-weight: 850;
-    color: #245b4d;
-    letter-spacing: -0.02em;
+  .header-logo {
+    height: 20px;
+    width: auto;
+    display: block;
   }
-  .bp-brand .logo-pill {
-    background: #245b4d;
-    color: #ffffff;
-    padding: 3px 9px;
-    border-radius: 4px;
-    font-size: 8.5pt;
-    font-weight: 800;
+  .header-label {
+    font-size: 8pt;
+    color: #717d77;
     letter-spacing: 0.06em;
     text-transform: uppercase;
-  }
-  .bp-code {
-    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    font-size: 7.8pt;
-    color: #4f635a;
-    background: #eef4f1;
-    padding: 3px 8px;
-    border-radius: 4px;
-    border: 1px solid #cddbd4;
+    font-weight: 500;
   }
 
-  /* Blueprint Bottom Strip */
-  .bp-footer {
+  /* Minimal Footer */
+  .page-footer {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    border-top: 1px solid rgba(36, 91, 77, 0.25);
-    padding-top: 7px;
-    margin-top: 10px;
-    font-size: 7.8pt;
-    color: #55665e;
-    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    padding-top: 10px;
+    border-top: 0.75px solid #e2e6e4;
+    margin-top: 16px;
+    font-size: 8pt;
+    color: #7c8781;
     position: relative;
-    z-index: 10;
+    z-index: 5;
   }
 
-  .content {
+  .main {
     position: relative;
-    z-index: 10;
+    z-index: 5;
     flex: 1;
   }
 
-  /* Cover Letter Styling (Page 1) */
-  .cover-tag {
-    display: inline-block;
-    padding: 4px 12px;
-    background: #fdf3e7;
-    color: #92400e;
-    border: 1px solid #f59e0b;
-    font-size: 8pt;
-    font-weight: 800;
-    border-radius: 20px;
-    letter-spacing: 0.08em;
+  /* Editorial Typography — No Boxes */
+  .eyebrow {
+    font-size: 8.5pt;
     text-transform: uppercase;
-    margin-bottom: 14px;
-  }
-  .hero-title {
-    font-size: 27pt;
-    font-weight: 900;
-    color: #16201c;
-    line-height: 1.12;
-    letter-spacing: -0.035em;
+    letter-spacing: 0.12em;
+    color: #245b4d;
+    font-weight: 600;
     margin: 0 0 10px 0;
   }
-  .hero-title span {
-    color: #245b4d;
-  }
-  .hero-sub {
-    font-size: 11.5pt;
-    color: #4a5952;
-    margin: 0 0 20px 0;
-  }
-
-  .client-letter {
-    background: #ffffff;
-    border: 1.8px solid #245b4d;
-    border-radius: 10px;
-    padding: 20px 22px;
-    margin: 14px 0 18px 0;
-    box-shadow: 0 6px 20px rgba(36, 91, 77, 0.07);
-  }
-  .client-letter .salutation {
-    font-size: 12pt;
-    font-weight: 800;
-    color: #245b4d;
+  h1.doc-title {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 28pt;
+    font-weight: 400;
+    color: #141a17;
+    line-height: 1.18;
+    letter-spacing: -0.02em;
     margin: 0 0 10px 0;
   }
-  .client-letter p {
-    font-size: 10.2pt;
-    color: #1f2b25;
-    line-height: 1.62;
-    margin: 0 0 11px 0;
-  }
-  .client-letter .signoff {
-    margin-top: 16px;
-    padding-top: 12px;
-    border-top: 1px solid #e1eae5;
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
-  }
-  .signoff-name {
+  .doc-subtitle {
     font-size: 11.5pt;
-    font-weight: 800;
-    color: #16201c;
-  }
-  .signoff-role {
-    font-size: 8.8pt;
-    color: #245b4d;
-    font-weight: 650;
+    color: #55615b;
+    font-weight: 400;
+    margin: 0 0 28px 0;
   }
 
-  .meta-strip {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 10px;
-    background: #f4f7f5;
-    border: 1px solid #d5e0da;
-    border-radius: 8px;
-    padding: 12px 14px;
-    margin-bottom: 18px;
-  }
-  .meta-cell strong {
-    display: block;
-    font-size: 7.2pt;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: #63736b;
-    margin-bottom: 2px;
-  }
-  .meta-cell span {
-    font-size: 9.6pt;
-    font-weight: 750;
-    color: #16201c;
+  .rule {
+    border: 0;
+    border-top: 0.75px solid #dfe4e1;
+    margin: 22px 0;
   }
 
-  .highlight-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-    margin-top: 12px;
+  /* Plain Editorial Letter */
+  .letter-salutation {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 13pt;
+    color: #141a17;
+    margin: 0 0 14px 0;
   }
-  .highlight-card {
-    background: #ffffff;
-    border: 1px solid #d5e0da;
-    border-left: 3.5px solid #245b4d;
-    border-radius: 6px;
-    padding: 11px 13px;
+  .letter-body p {
+    font-size: 10.6pt;
+    color: #262e2a;
+    line-height: 1.72;
+    margin: 0 0 14px 0;
+    max-width: 96%;
   }
-  .highlight-card h4 {
-    margin: 0 0 4px 0;
-    font-size: 9.8pt;
+  .letter-signoff {
+    margin-top: 26px;
+  }
+  .letter-signoff .regards {
+    font-size: 10pt;
+    color: #55615b;
+    margin: 0 0 6px 0;
+  }
+  .letter-signoff .name {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 13.5pt;
+    color: #141a17;
+    margin: 0 0 2px 0;
+  }
+  .letter-signoff .role {
+    font-size: 9pt;
     color: #245b4d;
-    font-weight: 750;
-  }
-  .highlight-card p {
+    font-weight: 500;
     margin: 0;
-    font-size: 8.7pt;
-    color: #4f5e57;
-    line-height: 1.42;
   }
 
-  /* Typography & Figures */
-  h1 {
-    font-size: 16.5pt;
-    font-weight: 850;
-    color: #16201c;
-    letter-spacing: -0.03em;
-    margin: 0 0 10px 0;
+  /* Inline Key Facts — Pure Typography, No Boxes */
+  .facts-row {
     display: flex;
-    justify-content: space-between;
-    align-items: center;
+    gap: 28px;
+    margin-top: 32px;
+    padding-top: 18px;
+    border-top: 0.75px solid #dfe4e1;
   }
-  h1 .badge {
+  .fact-item {
+    flex: 1;
+  }
+  .fact-item .fact-label {
     font-size: 7.5pt;
-    font-weight: 800;
     text-transform: uppercase;
-    letter-spacing: 0.07em;
-    background: #e7eee9;
-    color: #245b4d;
-    padding: 3px 9px;
-    border-radius: 4px;
+    letter-spacing: 0.1em;
+    color: #78847e;
+    margin-bottom: 4px;
   }
-  h2 {
-    font-size: 11.5pt;
-    font-weight: 750;
-    color: #245b4d;
-    margin: 12px 0 5px 0;
-  }
-  p {
-    margin: 0 0 9px 0;
-    color: #2b3831;
-    font-size: 9.4pt;
-  }
-
-  .figure {
-    margin: 10px 0;
-    border: 1px solid #cddbd4;
-    border-radius: 8px;
-    overflow: hidden;
-    background: #ffffff;
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
-  }
-  .figure img {
-    width: 100%;
-    display: block;
-    object-fit: contain;
-  }
-  .figure-cap {
-    padding: 6px 11px;
-    font-size: 7.8pt;
-    color: #4a5a52;
-    background: #f4f7f5;
-    border-top: 1px solid #d5e0da;
+  .fact-item .fact-value {
+    font-size: 9.8pt;
+    color: #141a17;
     font-weight: 600;
   }
 
-  table {
-    width: 100%;
-    border-collapse: collapse;
-    margin: 10px 0;
-    font-size: 8.8pt;
-    background: #ffffff;
+  /* Inner Page Headings */
+  h2.section-heading {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 18pt;
+    font-weight: 400;
+    color: #141a17;
+    letter-spacing: -0.015em;
+    margin: 0 0 8px 0;
   }
-  th, td {
-    padding: 8px 10px;
-    text-align: left;
-    border: 1px solid #d5e0da;
-  }
-  th {
-    background: #edf3ef;
+  h3.sub-heading {
+    font-size: 11pt;
+    font-weight: 600;
     color: #245b4d;
-    font-weight: 800;
-    text-transform: uppercase;
-    font-size: 7.5pt;
-    letter-spacing: 0.05em;
+    margin: 18px 0 6px 0;
+  }
+  p {
+    font-size: 9.8pt;
+    color: #2f3833;
+    margin: 0 0 10px 0;
   }
 
-  .cta-box {
-    background: #245b4d;
-    color: #ffffff;
-    border-radius: 9px;
-    padding: 15px 18px;
-    margin-top: 14px;
+  /* Clean Unboxed Screenshots */
+  .shot {
+    margin: 12px 0 16px 0;
   }
-  .cta-box h3 {
-    margin: 0 0 6px 0;
-    font-size: 11.5pt;
-    color: #ffffff;
+  .shot img {
+    width: 100%;
+    display: block;
+    border: 0.75px solid #e2e6e4;
+    border-radius: 3px;
   }
-  .cta-box p {
-    margin: 0 0 6px 0;
-    color: #e0ece6;
+  .shot-caption {
+    font-size: 8.2pt;
+    color: #6b7670;
+    margin-top: 6px;
+    font-style: italic;
+  }
+
+  /* Clean Minimalist Editorial Table (Horizontal Rules Only) */
+  table.clean-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0 22px 0;
+    font-size: 9.3pt;
+  }
+  table.clean-table th {
+    text-align: left;
+    font-size: 7.8pt;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #6b7670;
+    font-weight: 600;
+    padding: 8px 10px 8px 0;
+    border-bottom: 1px solid #1c1f1d;
+  }
+  table.clean-table td {
+    padding: 10px 10px 10px 0;
+    border-bottom: 0.75px solid #e5e9e7;
+    color: #262e2a;
+    vertical-align: top;
+  }
+  table.clean-table td:first-child {
+    font-weight: 600;
+    color: #141a17;
+    width: 24%;
+  }
+
+  /* Clean Capability List (No Cards/Boxes) */
+  .cap-list {
+    list-style: none;
+    padding: 0;
+    margin: 12px 0 0 0;
+  }
+  .cap-list li {
+    padding: 9px 0;
+    border-bottom: 0.5px solid #eaeceb;
+  }
+  .cap-list li:last-child {
+    border-bottom: none;
+  }
+  .cap-list strong {
+    display: block;
+    font-size: 10pt;
+    color: #141a17;
+    margin-bottom: 2px;
+  }
+  .cap-list span {
     font-size: 9.2pt;
+    color: #4f5b55;
   }
-  .cta-box a {
-    color: #ffffff;
-    font-weight: 700;
-    text-decoration: underline;
+
+  .closing-note {
+    margin-top: 22px;
+    padding-top: 14px;
+    border-top: 0.75px solid #dfe4e1;
+    font-size: 9.6pt;
+    color: #262e2a;
   }
 </style>
 </head>
 <body>
 
-<!-- ==================== PAGE 1: CLIENT LETTER & EXECUTIVE COVER ==================== -->
+<!-- ==================== PAGE 1: CLIENT LETTER ==================== -->
 <div class="page">
-  <div class="blueprint-frame"></div>
-  <div class="watermark">SKILLBRIDGE<span>BLUEPRINT · CLIENT DEMO</span></div>
+  <img class="watermark-logo" src="file:///Users/yashjha/Documents/focus-day/docs/assets/skillbridge_logo.png" alt="">
 
-  <div class="bp-header">
-    <div class="bp-brand"><span class="logo-pill">SkillBridge</span> AI Systems &amp; Microservices</div>
-    <div class="bp-code">BP-SB-FD01 // REV 1.0</div>
+  <div class="page-header">
+    <img class="header-logo" src="file:///Users/yashjha/Documents/focus-day/docs/assets/skillbridge_logo.png" alt="SkillBridge">
+    <span class="header-label">Client Demonstration</span>
   </div>
 
-  <div class="content">
-    <span class="cover-tag">Confidential Client Capability Demo</span>
-    <h1 class="hero-title" style="display:block;">Focus Day <span>—</span><br>AI-Based Cognitive Microservice</h1>
-    <p class="hero-sub">Internal Microservice Demonstration from the SkillBridge Startup Ecosystem</p>
+  <div class="main">
+    <p class="eyebrow">Build With Yash &mdash; Capability Preview</p>
+    <h1 class="doc-title">Focus Day: AI-Based Daily<br>Execution Microservice</h1>
+    <p class="doc-subtitle">A working AI microservice built for SkillBridge, presented as a live demonstration of engineering capability.</p>
 
-    <div class="client-letter">
-      <div class="salutation">Dear Client,</div>
+    <hr class="rule">
+
+    <div class="letter-body">
+      <p class="letter-salutation">Dear Client,</p>
       <p>
-        This is a <strong>working microservice</strong> engineered to operate inside our own startup, <strong>SkillBridge</strong>. Because it is built for direct integration into our internal product ecosystem, the user interface, workflows, and visual design have been tailored specifically to SkillBridge's standards — so we kindly appreciate your cooperation while reviewing this preview.
+        This is a microservice built to be used inside our own startup, <strong>SkillBridge</strong> &mdash; another venture founded by me. Because it was designed to fit directly into SkillBridge's internal ecosystem, the interface, terminology, and layout have been shaped accordingly. I appreciate your cooperation while reviewing it in that context.
       </p>
       <p>
-        This demonstration is shared with you solely to showcase the <strong>engineering skill, architectural rigor, and execution quality</strong> that we can provide for your organization. It is a fully functional, <strong>AI-based system</strong> that transforms raw, unstructured human brain dumps into deterministic, conflict-free daily execution schedules using on-device language models.
+        I am sharing this project strictly to demonstrate the level of engineering and product execution we can deliver for you through <strong>Build With Yash</strong>. Focus Day is a real, working <strong>AI-based system</strong> that takes unstructured human thoughts and converts them into a realistic, conflict-free daily execution plan using local language models.
       </p>
       <p>
-        At SkillBridge, we have built and delivered these kinds of intelligent, production-grade systems before. Everything in the following blueprint pages reflects the exact caliber of software we can architect, customize, and ship for your business.
+        We have built and delivered systems of this caliber before &mdash; spanning AI-driven workflows, fast backend microservices, and clean web interfaces. The pages that follow walk through the live application and its underlying architecture so you can see the exact standard of work we bring to your project.
       </p>
-      <div class="signoff">
-        <div>
-          <div class="signoff-name">Mr. Yash Jha</div>
-          <div class="signoff-role">Founder &amp; Chief Architect, SkillBridge</div>
-        </div>
-        <div class="bp-code">STATUS: DEMO READY</div>
-      </div>
     </div>
 
-    <div class="meta-strip">
-      <div class="meta-cell">
-        <strong>Startup</strong>
-        <span>SkillBridge</span>
-      </div>
-      <div class="meta-cell">
-        <strong>Founder</strong>
-        <span>Mr. Yash Jha</span>
-      </div>
-      <div class="meta-cell">
-        <strong>System Type</strong>
-        <span>AI-Based Microservice</span>
-      </div>
-      <div class="meta-cell">
-        <strong>Inference</strong>
-        <span>Local LLM (Ollama)</span>
-      </div>
+    <div class="letter-signoff">
+      <p class="regards">Warm regards,</p>
+      <p class="name">Yash Jha</p>
+      <p class="role">Founder, Build With Yash &nbsp;&middot;&nbsp; Founder, SkillBridge</p>
     </div>
 
-    <div class="highlight-grid">
-      <div class="highlight-card">
-        <h4>Autonomous AI Scheduling</h4>
-        <p>Converts plain-text thoughts into structured, time-blocked daily plans with JSON schema enforcement and constraint protection.</p>
+    <div class="facts-row">
+      <div class="fact-item">
+        <div class="fact-label">Presented By</div>
+        <div class="fact-value">Build With Yash</div>
       </div>
-      <div class="highlight-card">
-        <h4>Zero-Cloud Privacy Architecture</h4>
-        <p>Runs locally with zero recurring API costs and zero third-party data exposure — ready for enterprise compliance.</p>
+      <div class="fact-item">
+        <div class="fact-label">Internal Product</div>
+        <div class="fact-value">SkillBridge Microservice</div>
       </div>
-      <div class="highlight-card">
-        <h4>Behavioral Execution Engine</h4>
-        <p>Combines a single-task queue, integrated Pomodoro countdown clock, distraction parking lot, and daily output reviews.</p>
+      <div class="fact-item">
+        <div class="fact-label">System Type</div>
+        <div class="fact-value">AI-Based Web App</div>
       </div>
-      <div class="highlight-card">
-        <h4>Custom-Built for Client Needs</h4>
-        <p>Easily white-labeled and extended with cloud sync, multi-user authentication, calendar APIs, or hosted LLMs.</p>
+      <div class="fact-item">
+        <div class="fact-label">Purpose</div>
+        <div class="fact-value">Client Capability Demo</div>
       </div>
     </div>
   </div>
 
-  <div class="bp-footer">
-    <span>SKILLBRIDGE BLUEPRINT // PROPERTY OF SKILLBRIDGE (MR. YASH JHA)</span>
-    <span>PAGE 01 / 04</span>
+  <div class="page-footer">
+    <span>Build With Yash &middot; Microservice from SkillBridge (Same Founder)</span>
+    <span>Page 1 of 4</span>
   </div>
 </div>
 
-<!-- ==================== PAGE 2: SYSTEM OVERVIEW & AI PLANNER DEMO ==================== -->
+<!-- ==================== PAGE 2: WORKSPACE & AI PLANNER ==================== -->
 <div class="page">
-  <div class="blueprint-frame"></div>
-  <div class="watermark">SKILLBRIDGE<span>BLUEPRINT · CLIENT DEMO</span></div>
+  <img class="watermark-logo" src="file:///Users/yashjha/Documents/focus-day/docs/assets/skillbridge_logo.png" alt="">
 
-  <div class="bp-header">
-    <div class="bp-brand"><span class="logo-pill">SkillBridge</span> Visual Demonstration — AI Planner</div>
-    <div class="bp-code">BP-SB-FD02 // INTERFACE</div>
+  <div class="page-header">
+    <img class="header-logo" src="file:///Users/yashjha/Documents/focus-day/docs/assets/skillbridge_logo.png" alt="SkillBridge">
+    <span class="header-label">Interface Walkthrough</span>
   </div>
 
-  <div class="content">
-    <h1><span>1. Complete AI Workspace Overview</span><span class="badge">Live Capture</span></h1>
+  <div class="main">
+    <h2 class="section-heading">1. Complete Workspace &amp; AI Planner</h2>
     <p>
-      Focus Day unifies unstructured planning and focused execution in a single, distraction-free interface. Below is the complete desktop workspace captured directly from the running microservice:
+      Rather than forcing users to manually organize static to-do lists, Focus Day separates capturing thoughts from executing them. Everything lives in a single calm, responsive desktop interface.
     </p>
 
-    <div class="figure">
-      <img src="file:///Users/yashjha/Documents/focus-day/docs/assets/01_dashboard_full.png" style="max-height: 108mm;" alt="Focus Day Full Dashboard">
-      <div class="figure-cap">Figure 2.1 — Full SkillBridge Focus Day interface showing AI Brain Dump, Time-Blocked Schedule, Execution Queue, and Timer.</div>
+    <div class="shot">
+      <img src="file:///Users/yashjha/Documents/focus-day/docs/assets/01_dashboard_full.png" style="max-height: 112mm; object-fit: contain;" alt="Focus Day Workspace">
+      <div class="shot-caption">Full desktop view of the Focus Day microservice running locally.</div>
     </div>
 
-    <h2>AI Brain Dump &rarr; Constraint-Aware Schedule Synthesis</h2>
+    <h3 class="sub-heading">AI Brain Dump to Time-Blocked Schedule</h3>
     <p>
-      Users enter tasks in natural language alongside fixed immovable commitments (e.g. client calls or gym blocks). The local AI model parses task priorities, estimates realistic durations, inserts break buffers, and generates a collision-free schedule:
+      The user writes tasks in plain language and adds fixed commitments such as client calls or gym sessions. The AI model estimates realistic durations, protects immovable blocks, inserts recovery breaks, and outputs a structured daily timeline.
     </p>
 
-    <div class="figure">
-      <img src="file:///Users/yashjha/Documents/focus-day/docs/assets/02_brain_dump_planner.png" style="max-height: 92mm;" alt="AI Brain Dump and Planner">
-      <div class="figure-cap">Figure 2.2 — AI Planner panel routing deep work blocks dynamically around protected fixed commitments.</div>
+    <div class="shot">
+      <img src="file:///Users/yashjha/Documents/focus-day/docs/assets/02_brain_dump_planner.png" style="max-height: 88mm; object-fit: contain;" alt="AI Brain Dump and Planner">
+      <div class="shot-caption">Brain dump input, fixed commitment guardrails, and the AI-generated daily schedule.</div>
     </div>
   </div>
 
-  <div class="bp-footer">
-    <span>SKILLBRIDGE BLUEPRINT // PROPERTY OF SKILLBRIDGE (MR. YASH JHA)</span>
-    <span>PAGE 02 / 04</span>
+  <div class="page-footer">
+    <span>Build With Yash &middot; Microservice from SkillBridge (Same Founder)</span>
+    <span>Page 2 of 4</span>
   </div>
 </div>
 
-<!-- ==================== PAGE 3: EXECUTION QUEUE, TIMER & DISTRACTION LOG ==================== -->
+<!-- ==================== PAGE 3: EXECUTION QUEUE & TIMER ==================== -->
 <div class="page">
-  <div class="blueprint-frame"></div>
-  <div class="watermark">SKILLBRIDGE<span>BLUEPRINT · CLIENT DEMO</span></div>
+  <img class="watermark-logo" src="file:///Users/yashjha/Documents/focus-day/docs/assets/skillbridge_logo.png" alt="">
 
-  <div class="bp-header">
-    <div class="bp-brand"><span class="logo-pill">SkillBridge</span> Visual Demonstration — Execution Engine</div>
-    <div class="bp-code">BP-SB-FD03 // EXECUTION</div>
+  <div class="page-header">
+    <img class="header-logo" src="file:///Users/yashjha/Documents/focus-day/docs/assets/skillbridge_logo.png" alt="SkillBridge">
+    <span class="header-label">Execution &amp; Focus Engine</span>
   </div>
 
-  <div class="content">
-    <h1><span>2. Execution Queue, Timer &amp; Review</span><span class="badge">Live Capture</span></h1>
+  <div class="main">
+    <h2 class="section-heading">2. Execution Queue, Timer &amp; Daily Review</h2>
     <p>
-      Once the AI synthesizes the daily plan, Focus Day enforces single-task execution. Tasks are organized into a prioritized queue with category tags and time estimates, paired with an output-focused end-of-day retrospective:
+      Once planned, the workspace shifts into single-task execution. Tasks are prioritized with domain tags and minute budgets, ending with a brief review focused on concrete outputs rather than hours spent.
     </p>
 
-    <div class="figure">
-      <img src="file:///Users/yashjha/Documents/focus-day/docs/assets/03_execution_queue.png" style="max-height: 112mm;" alt="Execution Queue and End-of-Day Review">
-      <div class="figure-cap">Figure 3.1 — Single-task Execution Queue with domain categories (DSA, Backend, Freelancing, Admin) and End-of-Day Review.</div>
+    <div class="shot">
+      <img src="file:///Users/yashjha/Documents/focus-day/docs/assets/03_execution_queue.png" style="max-height: 112mm; object-fit: contain;" alt="Execution Queue and Review">
+      <div class="shot-caption">Prioritized task queue with active task indicator and end-of-day output review.</div>
     </div>
 
-    <h2>Synchronized Pomodoro Clock &amp; Distraction Parking Lot</h2>
+    <h3 class="sub-heading">Focus Timer &amp; Distraction Log</h3>
     <p>
-      The right-hand focus rail pairs the active task with a live countdown clock, tracks completed focus sessions and minutes, and provides a one-line Distraction Log so intrusive urges are captured immediately without breaking deep work:
+      The active task feeds directly into a synchronized countdown timer with automatic break prompts. When a distraction arises, the user logs it in one line and returns to work immediately without losing momentum.
     </p>
 
-    <div class="figure">
+    <div class="shot">
       <img src="file:///Users/yashjha/Documents/focus-day/docs/assets/04_timer_distraction.png" style="max-height: 88mm; width: auto; margin: 0 auto;" alt="Timer and Distraction Log">
-      <div class="figure-cap">Figure 3.2 — Active Focus Timer (38:15 remaining), daily metrics, and timestamped Distraction Parking Lot.</div>
+      <div class="shot-caption">Live countdown clock, daily focus metrics, and timestamped distraction log.</div>
     </div>
   </div>
 
-  <div class="bp-footer">
-    <span>SKILLBRIDGE BLUEPRINT // PROPERTY OF SKILLBRIDGE (MR. YASH JHA)</span>
-    <span>PAGE 03 / 04</span>
+  <div class="page-footer">
+    <span>Build With Yash &middot; Microservice from SkillBridge (Same Founder)</span>
+    <span>Page 3 of 4</span>
   </div>
 </div>
 
-<!-- ==================== PAGE 4: TECHNICAL BLUEPRINT & CLIENT DELIVERY ==================== -->
+<!-- ==================== PAGE 4: ARCHITECTURE & WHAT WE BUILD ==================== -->
 <div class="page">
-  <div class="blueprint-frame"></div>
-  <div class="watermark">SKILLBRIDGE<span>BLUEPRINT · CLIENT DEMO</span></div>
+  <img class="watermark-logo" src="file:///Users/yashjha/Documents/focus-day/docs/assets/skillbridge_logo.png" alt="">
 
-  <div class="bp-header">
-    <div class="bp-brand"><span class="logo-pill">SkillBridge</span> Technical Blueprint &amp; Capabilities</div>
-    <div class="bp-code">BP-SB-FD04 // ARCHITECTURE</div>
+  <div class="page-header">
+    <img class="header-logo" src="file:///Users/yashjha/Documents/focus-day/docs/assets/skillbridge_logo.png" alt="SkillBridge">
+    <span class="header-label">Architecture &amp; Capabilities</span>
   </div>
 
-  <div class="content">
-    <h1><span>3. AI System Architecture &amp; Delivery Scope</span><span class="badge">Engineering Spec</span></h1>
+  <div class="main">
+    <h2 class="section-heading">3. Under the Hood &amp; What We Can Build</h2>
     <p>
-      Built for speed, reliability, and zero operational bloat, the Focus Day microservice demonstrates how SkillBridge engineers lean, production-ready AI software:
+      Focus Day was intentionally kept lean, fast, and private &mdash; running with zero cloud dependencies and zero recurring API fees.
     </p>
 
-    <table>
+    <table class="clean-table">
       <thead>
         <tr>
-          <th>Layer</th>
-          <th>Technology Used</th>
-          <th>Engineering Advantage</th>
+          <th>Component</th>
+          <th>Technology</th>
+          <th>Why It Matters</th>
         </tr>
       </thead>
       <tbody>
         <tr>
-          <td><strong>AI Core</strong></td>
-          <td>Local Ollama (<code>qwen2.5-coder:7b</code>)</td>
-          <td>Deterministic JSON schema output (temperature 0.2), $0 API cost, 100% private on-device processing.</td>
+          <td>AI Engine</td>
+          <td>Local Ollama (Qwen 2.5)</td>
+          <td>Structured JSON scheduling at low temperature with complete privacy and zero per-token API bills.</td>
         </tr>
         <tr>
-          <td><strong>Local Proxy</strong></td>
-          <td>Python 3 Standard Library (<code>ThreadingHTTPServer</code>)</td>
-          <td>Zero <code>pip</code> dependencies, zero Docker overhead, safe localhost-only binding (<code>127.0.0.1</code>).</td>
+          <td>Local Server</td>
+          <td>Python 3 Standard Library</td>
+          <td>Zero external packages to install; lightweight threaded proxy bound strictly to localhost.</td>
         </tr>
         <tr>
-          <td><strong>Frontend UI</strong></td>
-          <td>Modern HTML5, ES6+ JavaScript, CSS Design Tokens</td>
-          <td>Sub-5ms reactive updates, adaptive light/dark styling, zero framework bloat.</td>
+          <td>Frontend</td>
+          <td>HTML5, Modern JS, CSS Tokens</td>
+          <td>Instant rendering, responsive layout, adaptive light/dark styling, and zero framework bloat.</td>
         </tr>
         <tr>
-          <td><strong>Persistence</strong></td>
-          <td>Client-Side Structured LocalStorage</td>
-          <td>Instant state persistence, offline resilience, zero third-party telemetry.</td>
+          <td>Storage</td>
+          <td>Client-Side LocalStorage</td>
+          <td>Offline-ready persistence with zero tracking or third-party data leakage.</td>
         </tr>
       </tbody>
     </table>
 
-    <h2>What SkillBridge Can Build For Your Business</h2>
-    <div class="highlight-grid">
-      <div class="highlight-card">
-        <h4>Custom AI Platforms &amp; Agents</h4>
-        <p>End-to-end RAG pipelines, AI tutors, automated workflow orchestrators, and multi-provider LLM integrations (OpenAI, Claude, Ollama, Groq).</p>
-      </div>
-      <div class="highlight-card">
-        <h4>Scalable Backend Microservices</h4>
-        <p>High-throughput FastAPI (Python) backends, relational database design (PostgreSQL / SQLite), Docker containerization, and cloud CI/CD.</p>
-      </div>
-      <div class="highlight-card">
-        <h4>Modern Web Applications</h4>
-        <p>Clean, responsive React 18 &amp; TypeScript dashboards engineered for speed, accessibility, and executive-grade user experience.</p>
-      </div>
-      <div class="highlight-card">
-        <h4>Privacy-First &amp; White-Label Systems</h4>
-        <p>On-premise or cloud-synced software tailored to your exact brand, compliance rules, and team workflows.</p>
-      </div>
-    </div>
+    <h3 class="sub-heading">What Build With Yash Can Deliver For You</h3>
+    <ul class="cap-list">
+      <li>
+        <strong>AI-Based Web Applications &amp; Workflows</strong>
+        <span>Custom LLM integrations (OpenAI, Claude, Gemini, or local models), RAG search systems, and automated scheduling or analysis pipelines.</span>
+      </li>
+      <li>
+        <strong>Fast, Reliable Backend Microservices</strong>
+        <span>Production Python (FastAPI) APIs, clean relational databases (PostgreSQL / SQLite), Docker deployments, and automated test suites.</span>
+      </li>
+      <li>
+        <strong>Clean, Custom User Interfaces</strong>
+        <span>Responsive React, TypeScript, and modern web frontends tailored to your brand &mdash; built for real users, not generic templates.</span>
+      </li>
+      <li>
+        <strong>End-to-End Product Delivery</strong>
+        <span>From architecture and MVP prototyping to cloud deployment, monitoring, and ongoing iteration.</span>
+      </li>
+    </ul>
 
-    <div class="cta-box">
-      <h3>Ready to Build With SkillBridge?</h3>
-      <p>
-        This microservice is one example of the AI-based systems built inside <strong>SkillBridge</strong>. We are ready to bring this same level of engineering precision to your custom product.
-      </p>
-      <p style="margin-bottom:0;">
-        <strong>Founder:</strong> Mr. Yash Jha &nbsp;|&nbsp; <strong>Startup:</strong> SkillBridge &nbsp;|&nbsp; <strong>Repo:</strong> <a href="https://github.com/YashJha22/focus-day">github.com/YashJha22/focus-day</a>
-      </p>
+    <div class="closing-note">
+      If you would like to build an AI-based system, microservice, or custom web platform with this level of care and precision, I would be glad to discuss your requirements.<br><br>
+      <strong>Yash Jha</strong> &mdash; Founder, <strong>Build With Yash</strong>
     </div>
   </div>
 
-  <div class="bp-footer">
-    <span>SKILLBRIDGE BLUEPRINT // PROPERTY OF SKILLBRIDGE (MR. YASH JHA)</span>
-    <span>PAGE 04 / 04</span>
+  <div class="page-footer">
+    <span>Build With Yash &middot; Microservice from SkillBridge (Same Founder)</span>
+    <span>Page 4 of 4</span>
   </div>
 </div>
 
