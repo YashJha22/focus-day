@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Focus Day — Executive Product & Technical Documentation</title>
+<style>
+  @page {
+    size: A4;
+    margin: 18mm 16mm 18mm 16mm;
+    @bottom-right {
+      content: counter(page) " / " counter(pages);
+      font-size: 9pt;
+      color: #69766f;
+    }
+  }
+  
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: #1b2520;
+    background: #ffffff;
+    line-height: 1.5;
+    font-size: 10.5pt;
+  }
+  
+  .page {
+    page-break-after: always;
+  }
+  .page:last-child {
+    page-break-after: avoid;
+  }
+
+  /* Cover Page */
+  .cover {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding-top: 40px;
+    padding-bottom: 20px;
+  }
+  .cover-badge {
+    display: inline-block;
+    padding: 6px 14px;
+    background: #e7eee9;
+    color: #245b4d;
+    font-size: 9pt;
+    font-weight: 700;
+    border-radius: 20px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+  .cover-title {
+    font-size: 32pt;
+    font-weight: 800;
+    color: #1b2520;
+    line-height: 1.15;
+    letter-spacing: -0.04em;
+    margin: 0 0 14px 0;
+  }
+  .cover-title span {
+    color: #245b4d;
+  }
+  .cover-subtitle {
+    font-size: 13.5pt;
+    color: #55635c;
+    line-height: 1.5;
+    max-width: 90%;
+    margin: 0 0 35px 0;
+  }
+  .cover-meta-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    padding: 20px;
+    background: #f5f6f2;
+    border: 1px solid #dce3dd;
+    border-radius: 12px;
+    margin-bottom: 30px;
+  }
+  .meta-item strong {
+    display: block;
+    font-size: 8pt;
+    text-transform: uppercase;
+    color: #69766f;
+    letter-spacing: 0.08em;
+    margin-bottom: 4px;
+  }
+  .meta-item span {
+    font-size: 11pt;
+    font-weight: 600;
+    color: #1b2520;
+  }
+  .cover-preview {
+    width: 100%;
+    border-radius: 10px;
+    border: 1px solid #dce3dd;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+    margin-bottom: 20px;
+  }
+  
+  /* Section Styles */
+  h1 {
+    font-size: 20pt;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: #1b2520;
+    margin: 0 0 14px 0;
+    border-bottom: 2px solid #e7eee9;
+    padding-bottom: 8px;
+  }
+  h2 {
+    font-size: 13.5pt;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: #245b4d;
+    margin: 22px 0 8px 0;
+  }
+  h3 {
+    font-size: 11.5pt;
+    font-weight: 700;
+    margin: 14px 0 6px 0;
+  }
+  p {
+    margin: 0 0 12px 0;
+    color: #2c3832;
+  }
+  
+  .card-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin: 14px 0;
+  }
+  .card {
+    background: #f9faf8;
+    border: 1px solid #dce3dd;
+    border-radius: 10px;
+    padding: 14px 16px;
+  }
+  .card h4 {
+    margin: 0 0 6px 0;
+    font-size: 11pt;
+    font-weight: 700;
+    color: #245b4d;
+  }
+  .card p {
+    font-size: 9.5pt;
+    color: #55635c;
+    margin: 0;
+  }
+
+  .figure {
+    margin: 16px 0;
+    border: 1px solid #dce3dd;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #f5f6f2;
+    page-break-inside: avoid;
+  }
+  .figure img {
+    width: 100%;
+    display: block;
+  }
+  .figure-caption {
+    padding: 8px 14px;
+    font-size: 8.5pt;
+    color: #69766f;
+    background: #f5f6f2;
+    border-top: 1px solid #dce3dd;
+    font-weight: 500;
+  }
+  
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0;
+    font-size: 9.5pt;
+    page-break-inside: avoid;
+  }
+  th, td {
+    padding: 9px 12px;
+    text-align: left;
+    border-bottom: 1px solid #dce3dd;
+  }
+  th {
+    background: #f5f6f2;
+    color: #245b4d;
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 8pt;
+    letter-spacing: 0.05em;
+  }
+  
+  .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    background: #e7eee9;
+    color: #245b4d;
+    font-weight: 600;
+    border-radius: 4px;
+    font-size: 8pt;
+  }
+  
+  .callout {
+    background: #eef4f1;
+    border-left: 4px solid #245b4d;
+    padding: 12px 16px;
+    border-radius: 0 8px 8px 0;
+    margin: 16px 0;
+  }
+  .callout strong {
+    color: #245b4d;
+  }
+
+  ul, ol {
+    margin: 0 0 14px 0;
+    padding-left: 20px;
+  }
+  li {
+    margin-bottom: 5px;
+    color: #2c3832;
+  }
+  
+  .footer-note {
+    font-size: 8.5pt;
+    color: #8c9791;
+    border-top: 1px solid #e7eee9;
+    padding-top: 10px;
+    margin-top: 24px;
+    display: flex;
+    justify-content: space-between;
+  }
+</style>
+</head>
+<body>
+
+<!-- PAGE 1: TITLE & EXECUTIVE SUMMARY -->
+<div class="page cover">
+  <div>
+    <span class="cover-badge">Product Brief & Technical Documentation</span>
+    <h1 class="cover-title">Focus Day <span>—</span><br>Personal AI Work System</h1>
+    <p class="cover-subtitle">
+      A private, local-first daily productivity operating system that synthesizes unstructured brain dumps into realistic, time-blocked execution schedules powered by local AI.
+    </p>
+
+    <div class="cover-meta-grid">
+      <div class="meta-item">
+        <strong>Product Version</strong>
+        <span>v1.0 Local Edition</span>
+      </div>
+      <div class="meta-item">
+        <strong>Architecture</strong>
+        <span>Local-First / Zero-Cloud</span>
+      </div>
+      <div class="meta-item">
+        <strong>Lead Engineer</strong>
+        <span>Yash Jha</span>
+      </div>
+    </div>
+
+    <div class="figure" style="box-shadow: 0 8px 24px rgba(0,0,0,0.08);">
+      <img src="file:///Users/yashjha/Documents/focus-day/docs/assets/01_dashboard_full.png" alt="Focus Day Interface">
+      <div class="figure-caption">Figure 1.0: Full Focus Day desktop application layout with integrated brain dump, daily time-blocking, single-task execution queue, and Pomodoro timer.</div>
+    </div>
+  </div>
+
+  <div class="footer-note">
+    <span>Focus Day Software Documentation</span>
+    <span>Confidential — Prepared for Client Evaluation</span>
+  </div>
+</div>
+
+<!-- PAGE 2: PROBLEM STATEMENT & CORE WORKFLOW -->
+<div class="page">
+  <h1>1. Executive Summary & Product Vision</h1>
+  
+  <p>
+    Modern professionals, software engineers, and founders spend an enormous amount of mental energy simply deciding <em>what to do next</em>. Traditional task management tools (Jira, Todoist, Notion) act as digital filing cabinets—they accumulate hundreds of static bullet points but do nothing to address cognitive overload, schedule feasibility, or execution momentum.
+  </p>
+
+  <div class="callout">
+    <strong>The Core Problem:</strong> To-do lists tell you <em>what</em> needs doing, but calendar apps tell you <em>when</em>. The gap between them causes decision fatigue, unrealistic over-commitment, and persistent context switching.
+  </div>
+
+  <h2>The Focus Day Paradigm: 3-Stage Workflow</h2>
+
+  <div class="card-grid">
+    <div class="card">
+      <h4>Stage 1: Frictionless Brain Dump</h4>
+      <p>Users dump raw thoughts, tasks, and notes in plain text without prior grooming. No folders, tags, or dropdowns required.</p>
+    </div>
+    <div class="card">
+      <h4>Stage 2: AI Daily Synthesis</h4>
+      <p>The local LLM estimates durations, checks start times, and routes focus blocks dynamically around hard fixed commitments (gym, meetings).</p>
+    </div>
+    <div class="card">
+      <h4>Stage 3: Locked Execution Queue</h4>
+      <p>Tasks are prioritized into an active queue. The user works on exactly <em>one task at a time</em> with an active Pomodoro timer.</p>
+    </div>
+    <div class="card">
+      <h4>Stage 4: Distraction Parking & Review</h4>
+      <p>Intrusive urges are parked instantly in the distraction log without breaking focus, followed by an evening retrospective.</p>
+    </div>
+  </div>
+
+  <h2>Feature Breakdown: Brain Dump & AI Schedule Generator</h2>
+  <p>
+    Below is the automated scheduling module. The user defines their day start time (e.g. 09:00), focus interval style (50 min deep work vs 25 min Pomodoro), and enters fixed immovable blocks (e.g. 14:00–15:30 Gym & Training). The planner automatically constructs an un-conflicted sequence:
+  </p>
+
+  <div class="figure">
+    <img src="file:///Users/yashjha/Documents/focus-day/docs/assets/02_brain_dump_planner.png" alt="Brain Dump and Daily Planner">
+    <div class="figure-caption">Figure 2.0: Brain Dump input, fixed commitment guardrails, and synthesized chronological schedule.</div>
+  </div>
+
+  <div class="footer-note">
+    <span>Focus Day — Client Documentation</span>
+    <span>Page 2</span>
+  </div>
+</div>
+
+<!-- PAGE 3: DEEP WORK EXECUTION & DISTRACTION MANAGEMENT -->
+<div class="page">
+  <h1>2. Deep Work Execution Engine</h1>
+  
+  <p>
+    Planning is only half the battle. Focus Day is specifically engineered to enforce <strong>execution hygiene</strong> through three tightly integrated behavioral mechanisms:
+  </p>
+
+  <h2>A. Single-Task Focused Queue</h2>
+  <p>
+    Multi-tasking is an illusion that drains cognitive bandwidth. Focus Day selects a single active task, highlighting it with high-contrast primary indicators and routing its metadata directly into the persistent Pomodoro timer.
+  </p>
+
+  <h2>B. Real-Time Focus & Break Timer</h2>
+  <p>
+    Supports structured work intervals (50m deep work with 10m break, or 25m Pomodoro with 5m break). When a work block completes, an automatic break banner appears, guiding the user to step away from the screen before beginning the next block.
+  </p>
+
+  <div class="figure">
+    <img src="file:///Users/yashjha/Documents/focus-day/docs/assets/03_execution_queue.png" alt="Execution Queue and Review">
+    <div class="figure-caption">Figure 3.0: Execution queue with categorized priority tags (DSA, Backend, Freelancing) and end-of-day output review.</div>
+  </div>
+
+  <div class="card-grid">
+    <div class="card">
+      <h4>Distraction Parking Lot ("Capture, Don't Follow")</h4>
+      <p>When an urge strikes (e.g. "Check Reddit for keyboard reviews"), the user types it into the parking lot. Recording it satisfies the brain's impulse, allowing immediate return to deep work.</p>
+    </div>
+    <div class="card">
+      <h4>End-of-Day Output Retrospective</h4>
+      <p>Instead of measuring hours seated, Focus Day prompts: <em>"What did I finish?"</em> (concrete deliverables) and <em>"What pulled me off track?"</em> (friction triggers for tomorrow's optimization).</p>
+    </div>
+  </div>
+
+  <div class="figure">
+    <img src="file:///Users/yashjha/Documents/focus-day/docs/assets/04_timer_distraction.png" alt="Timer and Distraction Log">
+    <div class="figure-caption">Figure 3.1: Active countdown timer (38:15 remaining), session statistics, and the timestamped distraction log.</div>
+  </div>
+
+  <div class="footer-note">
+    <span>Focus Day — Client Documentation</span>
+    <span>Page 3</span>
+  </div>
+</div>
+
+<!-- PAGE 4: TECHNICAL ARCHITECTURE & CLIENT VALUE -->
+<div class="page">
+  <h1>3. Technical Architecture & Client Roadmap</h1>
+
+  <p>
+    Focus Day was architected with a strict <strong>Zero-Cloud, High-Performance, Privacy-First</strong> standard. It operates independently of expensive subscription APIs while maintaining enterprise-grade responsiveness.
+  </p>
+
+  <h2>System Architecture Specifications</h2>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Layer</th>
+        <th>Technology</th>
+        <th>Architectural Rationale</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Frontend</strong></td>
+        <td>Vanilla HTML5, Modern ES6+, Reactive CSS Tokens</td>
+        <td>Zero framework overhead; sub-5ms rendering; native dark/light surface tokens; zero external bundle dependencies.</td>
+      </tr>
+      <tr>
+        <td><strong>Local Proxy</strong></td>
+        <td>Python 3 Standard Library (<code>http.server</code>, <code>urllib</code>)</td>
+        <td>No <code>pip install</code> required; lightweight CORS bridge between browser environment and local AI daemon.</td>
+      </tr>
+      <tr>
+        <td><strong>AI Engine</strong></td>
+        <td>Ollama (<code>qwen2.5-coder:7b</code> / Llama 3)</td>
+        <td>100% on-device AI inference with structured JSON formatting (temperature 0.2); $0 API costs; complete data privacy.</td>
+      </tr>
+      <tr>
+        <td><strong>Data Persistence</strong></td>
+        <td>Browser LocalStorage (Encrypted JSON Schema)</td>
+        <td>Instant data retrieval, offline resilience, zero tracking cookies, zero remote database overhead.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>Commercial Applications & Customization Roadmap</h2>
+  <p>
+    For clients seeking to adopt, customize, or commercialize Focus Day, the codebase is modular and ready for immediate white-labeling or platform expansion:
+  </p>
+
+  <ul>
+    <li><strong>Multi-Device Cloud Sync</strong>: Pluggable Supabase or PostgreSQL backend to synchronize schedules across MacBook, iPad, and iPhone.</li>
+    <li><strong>Google & Outlook Calendar 2-Way Integration</strong>: Automatically pull fixed meetings in real-time and push synthesized focus blocks back into Google Calendar.</li>
+    <li><strong>Enterprise Team Mode</strong>: Aggregate focus hours and daily output retrospectives across remote software development squads for sprint reporting.</li>
+    <li><strong>Hosted Cloud AI Gateway</strong>: Optional toggle to swap local Ollama inference for OpenAI (GPT-4o), Anthropic (Claude 3.5 Sonnet), or Groq for teams without local GPU hardware.</li>
+  </ul>
+
+  <div class="callout" style="margin-top: 25px;">
+    <strong>Source Code & Git Repository:</strong><br>
+    The complete version-controlled source code is committed and hosted on GitHub:<br>
+    <a href="https://github.com/YashJha22/focus-day" style="color: #245b4d; font-weight: 700; text-decoration: none;">https://github.com/YashJha22/focus-day</a>
+  </div>
+
+  <div class="footer-note">
+    <span>Focus Day — Client Documentation</span>
+    <span>Page 4 (End of Document)</span>
+  </div>
+</div>
+
+</body>
+</html>
