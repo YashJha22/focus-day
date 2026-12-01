@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: focus-day
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    envVars:
+      - key: PORT
+        value: 10000
+      - key: LLM_MODEL
+        value: gpt-4o-mini

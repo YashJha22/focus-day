@@ -1,75 +1,79 @@
-# Focus Day — Autonomous Cognitive Work System 🎯⚡
-> **A SkillBridge Startup Venture | Founder & Chief Architect: Mr. Yash Jha**  
-> *An intelligent, local-first daily productivity operating system that turns messy brain dumps into structured, time-blocked execution schedules using on-device AI.*
+# Focus Day — Agentic AI Daily Scheduling Microservice
 
-> ⚠️ **CLIENT DEMO & PROPRIETARY NOTICE**: This software and architecture represent proprietary technology developed by **Mr. Yash Jha** for his startup **SkillBridge**. Provided strictly for client demonstration and evaluation.
+A stateful, multi-step AI scheduling microservice built with **FastAPI**, **LangGraph**, **Pydantic v2**, and **SQLAlchemy 2.0**. Focus Day converts unstructured natural-language brain dumps into deterministic, conflict-free daily execution schedules around fixed commitments.
 
 ---
 
-## 🌟 Executive Overview
+## Architecture
 
-**Focus Day** is built for professionals, developers, and executive leaders who struggle with task overwhelm, prioritization paralysis, and fragmented focus.
-
-Instead of demanding rigid to-do list grooming, Focus Day embraces how humans actually think: you dump everything currently on your mind in plain text, mark your fixed commitments (gym, client meetings, appointments), and let an AI secretary organize a realistic, time-blocked day.
-
-Once planned, Focus Day locks into execution mode: one task at a time, backed by an integrated Pomodoro timer, distraction parking lot, and end-of-day reflection review.
-
----
-
-## 🚀 Key Innovations & Features
-
-1. **Unstructured Brain Dump $\rightarrow$ Structured Daily Schedule**:
-   - Write thoughts naturally (one item per line) without organizing them first.
-   - Intelligent task length estimation and logical sequence generation.
-2. **Fixed Commitment Protection**:
-   - Define immovables (e.g. 2:00 PM – 4:00 PM Gym or Client meetings).
-   - The scheduler dynamically routes deep work blocks around fixed commitments.
-3. **100% Local AI Integration (Ollama)**:
-   - Connects to local models (e.g. `qwen2.5-coder:7b`) via a lightweight Python proxy.
-   - **Zero API costs, zero data leaving your machine, 100% offline-ready**.
-4. **Execution Queue**:
-   - Categorized tasks (`Backend`, `DSA`, `Freelancing`, `Study`, `Admin`) with estimated minute budgets.
-   - Outcome-oriented task framing (e.g. *"Implement auth endpoint"* instead of *"Work on backend"*).
-5. **Integrated Focus + Break Timer**:
-   - Configurable focus intervals (25m Pomodoro, 50m deep work, 40m sprint).
-   - Real-time countdown clock, daily focused minutes tally, and break reminders.
-6. **Distraction Parking Lot**:
-   - Quick capture field (*"Capture it, don't follow it"*) to dump sudden urges and intrusive thoughts without derailing current focus.
-7. **End-of-Day Output Review**:
-   - Guided retrospectives: *"What did I finish?"* (concrete deliverables) and *"What pulled me off track?"* (friction triggers).
-
----
-
-## 🛠️ Architecture & Tech Stack
-
-- **Frontend**: Clean Vanilla JavaScript (ES6+), HTML5 semantic structure, and reactive CSS design tokens (responsive dark/light adaptive surfaces, Inter typography, forest green editorial palette).
-- **Backend / Helper**: Python 3 standard library (`http.server.ThreadingHTTPServer` and `urllib.request`). Zero external dependencies or `pip install` required.
-- **AI Engine**: Ollama API (`/api/chat` and `/api/tags`) running locally at `127.0.0.1:11434` with structured JSON format enforcement.
-- **Storage**: Browser LocalStorage for instant persistence with zero remote telemetry (100% HIPAA/GDPR private).
-
----
-
-## ⚡ Quick Start (Local Demo)
-
-### 1. Ensure Ollama is running
-```bash
-ollama run qwen2.5-coder:7b
+```
+Unstructured Brain Dump + Fixed Commitments
+                    │
+                    ▼
+        ┌───────────────────────┐
+        │   FastAPI + Pydantic  │  (REST API, OpenAPI Docs, Validation)
+        └───────────┬───────────┘
+                    │
+                    ▼
+        ┌───────────────────────┐
+        │   LangGraph Agent     │
+        │  1. Extract & Schedule│◄──── OpenAI SDK (Structured JSON Outputs)
+        │  2. Retrieve Memory   │◄──── SQLAlchemy 2.0 (Unfinished Tasks & Distractions)
+        │  3. Constraint Verify │◄──── Deterministic Python Overlap Solver
+        │  4. Self-Correct Loop │      (Retries on violation; deterministic fallback)
+        └───────────┬───────────┘
+                    │
+                    ▼
+     SQLite / PostgreSQL Persistence
 ```
 
-### 2. Start the Focus Day Server
-```bash
-python3 server.py [PORT]
-# Example:
-python3 server.py 8080
-```
-
-### 3. Open in Browser
-Navigate to `http://127.0.0.1:8080`.
+### Core Engineering Highlights
+- **Stateful Multi-Step Agent (LangGraph):** Separates reasoning from verification using a conditional self-correction loop (`extract_and_schedule` $\rightarrow$ `validate_constraints` $\rightarrow$ retry or `deterministic_fallback`).
+- **Deterministic Constraint-Solver Guardrail:** Never trusts an LLM to perform calendar arithmetic alone. Python verifies zero time overlaps, respects day start boundaries, and preserves every fixed commitment verbatim.
+- **Persistent Multi-Day Agent Memory:** Stores daily plans, tasks, distractions, and reviews in SQLAlchemy 2.0 (SQLite by default, 1-line switch to PostgreSQL via `DATABASE_URL`) so the agent adapts today's plan using yesterday's unfinished tasks and distraction triggers.
+- **Automated Testing & LLM Evals:** Includes a `pytest` unit/integration suite (`tests/`) and an automated evaluation benchmark (`evals/eval_scheduler.py`) measuring structured output validity, zero-overlap compliance, commitment safety, and p95 latency.
 
 ---
 
-## 🏢 Intellectual Property & Inquiries
-- **Startup Venture**: **SkillBridge**
-- **Founder & Chief Architect**: **Mr. Yash Jha**
-- **Official GitHub**: [https://github.com/YashJha22/focus-day](https://github.com/YashJha22/focus-day)
-- **Documentation**: [Focus_Day_Client_Documentation.pdf](Focus_Day_Client_Documentation.pdf)
+## Tech Stack
+
+- **Backend:** Python 3.11+, FastAPI, Pydantic v2, Uvicorn, Async `httpx`
+- **Agentic AI:** LangGraph, OpenAI SDK (Structured JSON Outputs & Tool Validation)
+- **Database:** SQLAlchemy 2.0, SQLite / PostgreSQL-ready
+- **Quality & Ops:** Pytest, Automated LLM Evals, Docker, Render (`render.yaml`)
+
+---
+
+## Quick Start
+
+```bash
+# 1. Install dependencies
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+
+# 2. (Optional) Configure an OpenAI-compatible API key in .env
+# LLM_API_KEY=sk-...
+# LLM_BASE_URL=https://api.openai.com/v1
+# LLM_MODEL=gpt-4o-mini
+
+# 3. Start the FastAPI server
+uvicorn backend.main:app --reload --port 8000
+```
+
+- **App UI:** `http://127.0.0.1:8000`
+- **Swagger / OpenAPI Docs:** `http://127.0.0.1:8000/docs`
+- **Health Probe:** `http://127.0.0.1:8000/health`
+
+---
+
+## Running Tests & Evals
+
+```bash
+pytest -v
+python3 evals/eval_scheduler.py
+```
+
+---
+
+## Author
+**Yash Jha** — [Build With Yash](https://buildwithyash.site) | [GitHub](https://github.com/YashJha22)

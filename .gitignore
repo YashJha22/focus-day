@@ -2,19 +2,16 @@
 __pycache__/
 *.py[cod]
 *$py.class
-*.so
-.Python
-env/
-venv/
 .venv/
+venv/
+env/
+.pytest_cache/
+
+# Database & Environment
+data/
+*.db
+*.sqlite3
+.env
 
 # macOS
 .DS_Store
-.AppleDouble
-.LSOverride
-
-# Node / Temp
-node_modules/
-dist/
-*.log
-.env
