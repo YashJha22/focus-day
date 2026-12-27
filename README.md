@@ -1,5 +1,7 @@
 # Focus Day — Agentic AI Daily Scheduling Microservice
 
+[![CI](https://github.com/YashJha22/focus-day/actions/workflows/ci.yml/badge.svg)](https://github.com/YashJha22/focus-day/actions/workflows/ci.yml)
+
 A stateful, multi-step AI scheduling microservice built with **FastAPI**, **LangGraph**, **Pydantic v2**, and **SQLAlchemy 2.0**. Focus Day converts unstructured natural-language brain dumps into deterministic, conflict-free daily execution schedules around fixed commitments.
 
 ---
@@ -24,7 +26,7 @@ Unstructured Brain Dump + Fixed Commitments
         └───────────┬───────────┘
                     │
                     ▼
-     SQLite / PostgreSQL Persistence
+           SQLite Persistence
 ```
 
 ### Core Engineering Highlights
@@ -72,6 +74,15 @@ uvicorn backend.main:app --reload --port 8000
 pytest -v
 python3 evals/eval_scheduler.py
 ```
+
+### Offline CI Eval Results (`use_llm=False`, 8 Adversarial Cases)
+
+| Metric | Result |
+| :--- | :--- |
+| Structured Output Validity | **8/8 (100.0%)** |
+| Zero-Overlap Compliance | **8/8 (100.0%)** |
+| Fixed Commitment Safety | **8/8 (100.0%)** |
+| Latency (Avg / p95) | **0.7 ms / 0.6 ms** |
 
 ---
 
