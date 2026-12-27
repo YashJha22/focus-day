@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Automated Evaluation Suite (Evals) for Focus Day Scheduling Agent.
-Benchmarks 10 messy, adversarial real-world brain dumps on:
+Benchmarks 8 messy, adversarial real-world brain dumps on:
   1. Valid structured output rate (%)
   2. Zero-overlap constraint compliance (%)
   3. Fixed commitment preservation rate (%)
