@@ -1,3 +1,17 @@
+[project]
+name = "focus-day"
+version = "2.0.0"
+description = "AI-powered daily focus & productivity backend with deterministic constraint scheduling"
+readme = "README.md"
+requires-python = ">=3.11"
+
 [tool.pytest.ini_options]
 pythonpath = ["."]
 testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP"]
